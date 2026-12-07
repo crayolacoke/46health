@@ -807,23 +807,69 @@ def about():
     return document("About", "46 Health is a health and longevity company: one team of licensed providers for the whole you, with medications compounded to order by SureCare Specialty Pharmacy.", body, "About",
                     scripts=f'\n<script src="{u("assets/motion.js") + "?v=" + ASSET_V}"></script>')
 
+CT_MAIL = '<a href="mailto:info@fortysixhealth.com" style="color: inherit; text-decoration: underline; text-underline-offset: 4px">info@fortysixhealth.com</a>'
+CT_TOPICS = [("treatments", "Treatments"), ("orders", "Orders &amp; shipping"), ("billing", "Billing"), ("partner", "Partnerships"), ("other", "Something else")]
+CT_EMERG = f'<p role="note" style="margin: 0; font-size: 14px; line-height: 1.5; color: {MUTED}"><strong style="color: {INK}">Medical emergency?</strong> Call 911 or go to the nearest emergency room. Don’t use this form.</p>'
+
+CT_CSS = f'''<style>
+.chip-r{{position:relative}}.chip-r input{{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}}
+.chip-r span{{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid {TAUPE};background:{WHITE};font-size:15px;transition:all .2s}}
+.chip-r input:checked+span{{background:{NAVY};color:#fff;border-color:{NAVY}}}.chip-r input:focus-visible+span{{outline:2px solid {NAVY};outline-offset:2px}}
+.ff input,.ff textarea{{width:100%;box-sizing:border-box;border:0;border-bottom:1.5px solid {TAUPE};background:transparent;font:inherit;font-size:17px;padding:10px 0;outline:none;transition:border-color .2s}}
+.ff input:focus,.ff textarea:focus{{border-color:{NAVY}}}.ff label{{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:{MUTED}}}
+.mad input{{border:0;border-bottom:2px solid {TAN};background:transparent;font:inherit;font-family:{SERIF};font-size:inherit;color:{INK};width:9ch;padding:0 4px;outline:none}}
+.mad input:focus{{border-color:{NAVY}}}.mad input::placeholder{{color:#B9AFA4}}
+.hint{{display:none}}.hint.on{{display:block;animation:fqin .35s ease}}@keyframes fqin{{from{{opacity:0;transform:translateY(-6px)}}to{{opacity:1;transform:none}}}}
+</style>'''
+
+def ct_chips(name="topic"):
+    return "".join(f'<label class="chip-r"><input type="radio" name="{name}" value="{v}"{" required" if i == 0 else ""}><span>{t}</span></label>' for i, (v, t) in enumerate(CT_TOPICS))
+
+def ct_ffield(i, l, t="text", ac="", req=True):
+    return f'<div class="ff" style="display: flex; flex-direction: column; gap: 6px"><label for="{i}">{l}</label><input id="{i}" name="{i[2:]}" type="{t}" {ac} {"required" if req else ""}></div>'
+
+def ct_submit(label="Send message"):
+    return f'<button type="submit" style="min-height: 56px; padding: 0 40px; border-radius: 999px; background: {NAVY}; color: #fff; border: 0; font: inherit; font-size: 16px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 10px">{label} {ARROW}</button><p class="form-msg" role="status" hidden style="margin: 16px 0 0; font-size: 15px"></p>'
+
+def ct_form_classic():
+    return (f'<form data-form="contact" style="display: flex; flex-direction: column; gap: 32px">'
+            f'<div style="{grid(220)}; gap: 28px 40px">{ct_ffield("c-first", "First name", ac="autocomplete=given-name")}{ct_ffield("c-last", "Last name", ac="autocomplete=family-name")}'
+            f'{ct_ffield("c-email", "Email", "email", "autocomplete=email")}{ct_ffield("c-phone", "Phone (optional)", "tel", "autocomplete=tel", False)}</div>'
+            f'<fieldset style="border: 0; padding: 0; margin: 0"><legend style="font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: {MUTED}; margin-bottom: 14px; padding: 0">What’s it about?</legend><div style="display: flex; flex-wrap: wrap; gap: 10px">{ct_chips()}</div></fieldset>'
+            f'<div class="ff" style="display: flex; flex-direction: column; gap: 6px"><label for="c-msg">Message</label><textarea id="c-msg" name="message" rows="4" required aria-describedby="c-help" style="resize: vertical"></textarea>'
+            f'<p id="c-help" style="margin: 6px 0 0; font-size: 13px; color: {MUTED}">Please don’t include medical information. Your patient portal is the secure place for that.</p></div>'
+            f'<div>{ct_submit()}</div></form>')
+
+CT_PORTAL = lambda dark=False: btn("Open patient portal", u("waitlist.html"), "light" if dark else "dark", attrs="data-portal")
+
+CT_HINTS = {"treatments": ("Not sure which treatment fits?", "Your provider helps you decide during your consultation.", "Start your consultation", u("waitlist.html")),
+         "orders": ("Orders ship with two-day delivery", "Once your prescription is approved and prepared. Tracking comes by email.", "Shipping FAQ", u("faq.html") + "#faq-orders-and-shipping"),
+         "billing": ("Quick answer on costs", "Consultations are $25. Medications not prescribed are refunded.", "See all prices", u("pricing.html"))}
+
+def ct_hint_blocks():
+    return "".join(f'<div class="hint" data-h="{k}" style="margin-top: 20px; background: {BG}; border-radius: 12px; padding: 16px 18px; font-size: 14px; line-height: 1.5"><strong>{a}</strong> {b} <a href="{h}" style="color: {INK}; font-weight: 600">{c} →</a></div>' for k, (a, b, c, h) in CT_HINTS.items())
+
+CT_HINT_JS = '''<script>document.querySelectorAll('input[name=topic]').forEach(function(r){r.addEventListener('change',function(){document.querySelectorAll('.hint').forEach(function(h){h.classList.toggle('on',h.dataset.h==r.value)})})});</script>'''
+
+# ---- A · Split navy --------------------------------------------------------
 def contact():
-    def field(i, l, t="text", opt="", ac=""):
-        return f'<div style="display: flex; flex-direction: column; gap: 12px"><label for="{i}" style="{LABEL}; font-size: 15px">{l}{opt}</label><input id="{i}" name="{i[2:]}" type="{t}" {ac} {"" if opt else "required"} style="min-height: 52px; border: 1px solid #DDD8D0; background: {BG}; border-radius: 6px; padding: 0 16px; font: inherit; font-size: 15px"></div>'
-    radios = "".join(f'<label style="display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: 16px; cursor: pointer"><input type="radio" name="topic" value="{v}" {"required" if v == "treatments" else ""} style="width: 22px; height: 22px; accent-color: {NAVY}; margin: 0">{t}</label>' for v, t in [("treatments", "Treatments"), ("orders", "Orders &amp; Shipping"), ("billing", "Billing"), ("other", "Other")])
-    info = "".join(f'<div><div style="{LABEL}; font-size: 13px; color: {MUTED}">{a}</div><div style="font-size: 16px; margin-top: 8px">{b}</div></div>' for a, b in [("Email", '<a href="mailto:info@fortysixhealth.com" style="color: inherit; text-decoration: underline; text-underline-offset: 3px">info@fortysixhealth.com</a>')])
-    body = f'''<section style="padding: 72px 0 40px"><div style="{WRAP}; {grid(420)}; gap: 56px; align-items: start">
-<div>{H("h1", 64, "We’re here to help.")}<p style="margin: 28px 0 0; font-size: 17px; line-height: 1.6; max-width: 460px">Questions about treatments, your order or your account? Reach our care team and we’ll respond within one business day.</p><div style="display: flex; gap: 40px; flex-wrap: wrap; margin-top: 40px">{info}</div></div>
-<div style="background: {TAUPE}; border-radius: 8px; padding: 40px; text-align: center"><h2 style="margin: 0; font-size: 20px; letter-spacing: 0.1em; font-weight: 500">EXISTING PATIENTS</h2><p style="margin: 16px auto 0; font-size: 16px; line-height: 1.6; max-width: 360px">For medical questions, message your provider through your patient portal.</p><div style="margin-top: 24px">{btn("Open Patient Portal", u("waitlist.html"), attrs="data-portal")}</div></div>
-</div></section>
-<section style="padding: 0 0 112px"><div style="{WRAP}"><p role="note" style="margin: 0 0 24px; text-align: center; font-size: 16px; font-weight: 500">If you are having a medical emergency, call 911 or go to the nearest emergency room. Do not use this form.</p>
-<form data-form="contact" style="background: {WHITE}; border-radius: 8px; padding: clamp(32px, 6vw, 72px) clamp(20px, 8vw, 104px)">
-<div style="{grid(260)}; gap: 36px 64px">{field("c-first", "First name", ac='autocomplete="given-name"')}{field("c-last", "Last name", ac='autocomplete="family-name"')}{field("c-email", "Email", "email", ac='autocomplete="email"')}{field("c-phone", "Phone", "tel", " <span style='font-weight:400;text-transform:none;letter-spacing:0;color:#4A545B'>(optional)</span>", 'autocomplete="tel"')}</div>
-<fieldset style="border: 0; padding: 0; margin: 44px 0 0"><legend style="{LABEL}; font-size: 15px; padding: 0; margin-bottom: 16px">Topic</legend><div style="display: flex; gap: 16px 48px; flex-wrap: wrap">{radios}</div></fieldset>
-<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 44px"><label for="c-msg" style="{LABEL}; font-size: 15px">Message</label><p id="c-msg-help" style="margin: 0; font-size: 14px; color: {MUTED}">Please don’t include medical information here; your patient portal is the secure place for that.</p><textarea id="c-msg" name="message" required aria-describedby="c-msg-help" rows="6" style="margin-top: 6px; border: 1px solid #DDD8D0; background: {BG}; border-radius: 6px; padding: 16px; font: inherit; font-size: 15px; resize: vertical"></textarea></div>
-<div style="text-align: center; margin-top: 44px"><button type="submit" style="min-height: 52px; padding: 0 40px; border-radius: 999px; background: {NAVY}; color: #FFFFFF; border: 0; font: inherit; font-size: 16px; font-weight: 500; cursor: pointer">Send Message</button><p class="form-msg" role="status" hidden style="margin: 16px 0 0; font-size: 15px"></p></div>
-</form></div></section>'''
-    return document("Contact", "Questions about treatments, your order or your account? Reach the 46 Health care team.", body)
+    quick = [("How long does the consultation take?", "faq.html#q-how-long-does-the-consultation-take"), ("How is my medication shipped?", "faq.html#q-how-is-my-medication-shipped"), ("What if I’m not approved?", "faq.html#q-what-if-i-m-not-approved")]
+    ql = "".join(f'<a href="{u(h)}" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; border-top: 1px solid rgba(242,240,234,.15); color: {BG}; text-decoration: none; font-size: 15px">{t}{ARROW}</a>' for t, h in quick)
+    left = (f'<div style="flex: 1 1 0; min-width: 0; background: {NAVY}; color: {BG}; padding: clamp(48px, 6vw, 88px) clamp(24px, 5vw, 72px); display: flex; flex-direction: column; gap: 40px">'
+            f'<div><p class="rv" style="{EYEBROW}; color: #ADB7BD">Contact</p>' + H("h1", 64, "Let’s talk.", f"color: {BG}; line-height: 1.04") +
+            f'<p class="rv d1" style="margin: 20px 0 0; font-size: 18px; line-height: 1.6; color: #DDE2E4; max-width: 440px">A real person on our care team reads every message and replies within one business day.</p></div>'
+            f'<div class="rv d2"><div style="font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #ADB7BD">Email us directly</div><div style="margin-top: 10px; font-family: {SERIF}; font-size: clamp(22px, 2.4vw, 30px)">{CT_MAIL}</div></div>'
+            f'<div class="rv d3" style="display: flex; gap: 32px; flex-wrap: wrap"><div><div style="font-family: {SERIF}; font-size: 40px; line-height: 1">&lt;<span data-to="1">1</span></div><div style="margin-top: 6px; font-size: 13px; color: #ADB7BD">business day to reply</div></div>'
+            f'<div><div style="font-family: {SERIF}; font-size: 40px; line-height: 1"><span data-to="50">50</span></div><div style="margin-top: 6px; font-size: 13px; color: #ADB7BD">states served</div></div></div>'
+            f'<div style="margin-top: auto"><div style="font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #ADB7BD; margin-bottom: 8px">Before you write</div>{ql}</div></div>')
+    right = (f'<div style="flex: 1.15 1 0; min-width: 0; background: {WHITE}; padding: clamp(48px, 6vw, 88px) clamp(24px, 5vw, 80px)">'
+             f'<h2 class="rv" style="margin: 0 0 32px; font-family: {SERIF}; font-weight: 400; font-size: 34px">Send us a message</h2><div class="rv d1">{ct_form_classic()}</div>{ct_hint_blocks()}'
+             f'<div style="margin-top: 40px; padding-top: 24px; border-top: 1px solid #EFEBE4">{CT_EMERG}</div></div>')
+    portal = (f'<section style="padding: clamp(56px, 7vw, 88px) 0"><div style="{WRAP}"><div class="rv tile" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; background: {TAUPE}; border-radius: 16px; padding: clamp(28px, 4vw, 48px)">'
+              f'<div style="display: flex; gap: 20px; align-items: center"><span style="width: 56px; height: 56px; border-radius: 50%; background: {BG}; display: flex; align-items: center; justify-content: center; flex: none">{fq_svg("shield", 26)}</span>'
+              f'<div><h2 style="margin: 0; font-family: {SERIF}; font-weight: 400; font-size: 26px">Already a patient?</h2><p style="margin: 6px 0 0; {P}">Medical questions go to your provider through the secure patient portal.</p></div></div>{CT_PORTAL()}</div></div></section>')
+    body = CT_CSS + f'<section style="display: flex; flex-wrap: wrap" class="zz">{left}{right}</section>' + portal
+    return document("Contact", "Questions about treatments, your order or your account? Reach the 46 Health care team.", body, "", f'<script src="{u("assets/motion.js")}"></script>' + CT_HINT_JS)
 
 FAQ = [
  ("Getting started", [
@@ -915,7 +961,7 @@ def faq():
         secs += (f'<section data-sec id="faq-{FQ_SLUG(t)}" style="scroll-margin-top: 24px; margin-bottom: 56px"><div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px">'
                  f'<span style="width: 44px; height: 44px; border-radius: 50%; background: {TAUPE}; display: flex; align-items: center; justify-content: center">{fq_svg(FQ_META[t][0], 22)}</span>'
                  f'<h2 style="margin: 0; font-family: {SERIF}; font-weight: 400; font-size: 30px">{t}</h2></div><div style="display: flex; flex-direction: column; gap: 12px">{items}</div></section>')
-    js = '''<script>document.querySelectorAll('a[href^="#q-"]').forEach(function(a){a.addEventListener('click',function(){var d=document.querySelector(a.getAttribute('href'));if(d)d.open=true})});</script>'''
+    js = '''<script>document.querySelectorAll('a[href^="#q-"]').forEach(function(a){a.addEventListener('click',function(){var d=document.querySelector(a.getAttribute('href'));if(d)d.open=true})});if(location.hash.indexOf('#q-')==0){var d=document.querySelector(location.hash);if(d)d.open=true}</script>'''
     body = (FQ_CSS + f'<style>.fside a:hover{{background:{WHITE}}}@media(max-width:820px){{.fside{{display:none!important}}}}</style>'
       + f'<section style="background: {TAUPE}; padding: clamp(64px, 8vw, 104px) 0 clamp(48px, 6vw, 72px); text-align: center"><div style="{WRAP}">'
       + f'<p class="rv" style="{EYEBROW}">Help center</p>' + H("h1", 64, "How can we help?").replace("<h1", '<h1 class="rv d1"')
