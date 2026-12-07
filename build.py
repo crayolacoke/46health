@@ -699,35 +699,33 @@ def hw_closing(title="Ready when you are.", sub="Start with a 10-minute intake a
             f'<div style="position: absolute; inset: 0; background: rgba(20,29,33,.62)"></div><div class="rv" style="position: relative; {NARROW}; padding-top: clamp(80px, 10vw, 128px); padding-bottom: clamp(80px, 10vw, 128px)">'
             + H("h2", 56, title, f"color: {BG}") + f'<p style="margin: 20px auto 36px; font-size: 17px; color: #DDE2E4">{sub}</p>{consult(kind="light")}</div></section>')
 
-# ---- B · Live walkthrough (sticky portal) ---------------------------------
+# ---- A · Timeline ----------------------------------------------------------
 def how():
-    panels = "".join(f'<div class="pv" data-i="{i}" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: {1 if i == 0 else 0}; transform: translateY({0 if i == 0 else 16}px); transition: opacity .5s, transform .5s">'
-                     + (v() if v else vframe(f'<div style="font-family: {SERIF}; font-size: 19px; margin-bottom: 10px">Next check-in</div><div style="font-size: 13px; color: {MUTED}">In 4 weeks · Message your provider anytime</div><div style="display: flex; gap: 8px; margin-top: 14px">{chip("Refill ready", True)}{chip("Adjust dose")}</div>')) + '</div>'
-                     for i, (t, s, d, v, img, when) in enumerate(HW_STEPS))
-    steps = "".join(f'''<li class="sb" data-i="{i}" style="min-height: 62vh; display: flex; align-items: center; padding: 24px 0">
-<div><div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px"><span style="font-family: {SERIF}; font-size: 15px; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid {NAVY}; display: inline-flex; align-items: center; justify-content: center">{i+1}</span><span style="font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: {MUTED}">{when}</span></div>
-{H("h2", 44, t)}<p style="margin: 18px 0 0; font-size: 18px; line-height: 1.65; max-width: 460px">{d}</p>
-<div class="only-m" style="margin-top: 28px">{(v() if v else "")}</div></div></li>''' for i, (t, s, d, v, img, when) in enumerate(HW_STEPS))
-    dots = "".join(f'<span class="pd" data-i="{i}" style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: {MUTED}; transition: color .3s"><i style="width: 8px; height: 8px; border-radius: 50%; background: currentColor"></i>{s}</span>' for i, (t, s, d, v, img, when) in enumerate(HW_STEPS))
-    css = f'''<style>.only-m{{display:none}}.pd.on{{color:{INK}!important;font-weight:600}}
-@media (max-width:820px){{.stick{{display:none!important}}.only-m{{display:block}}.sb{{min-height:auto!important;padding:40px 0!important}}}}</style>'''
-    js = '''<script>(function(){var ps=document.querySelectorAll('.pv'),ds=document.querySelectorAll('.pd');
-function show(i){ps.forEach(function(p){var on=p.dataset.i==i;p.style.opacity=on?1:0;p.style.transform=on?'none':'translateY(16px)'});ds.forEach(function(d){d.classList.toggle('on',d.dataset.i==i)})}
-show(0);var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)show(e.target.dataset.i)})},{rootMargin:'-45% 0px -45% 0px'});
-document.querySelectorAll('.sb').forEach(function(s){io.observe(s)})})();</script>'''
-    hero = (f'<section style="padding: clamp(64px, 8vw, 104px) 0 clamp(40px, 5vw, 64px)"><div style="{WRAP}"><div class="zz" style="display: flex; gap: 56px; align-items: center">'
-            f'<div style="flex: 1 1 0; min-width: 0"><p class="rv" style="{EYEBROW}">How it works</p>' + H("h1", 64, "See exactly what happens, step by step.", "line-height: 1.06")
-            + f'<p class="rv d1" style="margin: 24px 0 32px; font-size: 18px; line-height: 1.65; max-width: 520px">One checkout. One licensed provider. Two-day delivery. Scroll through what you’ll see at every stage, before you start.</p><div class="rv d2" style="display: flex; gap: 18px; flex-wrap: wrap; align-items: center">{consult()}{link("Browse treatments", u("treatments.html"))}</div></div>'
-            f'<div class="rv d1 hide-m tile" style="flex: 1 1 0; min-width: 0; height: 460px; border-radius: 16px; overflow: hidden"><img class="kb" src="{u("assets/img/h_how.jpg")}" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%"></div></div></div></section>')
-    walk = (f'<section style="background: {CARD}; border-top: 1px solid #EFEBE4; border-bottom: 1px solid #EFEBE4"><div style="{WRAP}"><div style="display: flex; gap: clamp(32px, 6vw, 96px)">'
-            f'<ol style="flex: 1 1 0; min-width: 0; list-style: none; margin: 0; padding: 0">{steps}</ol>'
-            f'<div class="stick" style="flex: 1 1 0; min-width: 0; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center">'
-            f'<div style="position: relative; height: 380px; border-radius: 24px; background: {TAUPE}">{panels}</div>'
-            f'<div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px">{dots}</div></div></div></div></section>')
-    body = (css + hero + walk
-      + f'<section style="background: {NAVY}; padding: clamp(56px, 7vw, 80px) 0"><div style="{WRAP}">{hw_stats()}</div></section>'
-      + f'<section style="padding: clamp(72px, 9vw, 112px) 0"><div style="{WRAP}">' + H("h2", 44, "Questions people ask first", "text-align: center; margin-bottom: 40px") + hw_faq()
-      + f'<div style="margin-top: 72px">{hw_need()}</div></div></section>' + hw_closing())
+    rows = ""
+    for i, (t, s, d, v, img, when) in enumerate(HW_STEPS, 1):
+        side = "row" if i % 2 else "row-reverse"
+        media = (f'<div class="rv tile" style="flex: 1 1 0; min-width: 0; height: 300px; border-radius: 14px; overflow: hidden; background: {TAUPE}; position: relative">'
+                 f'<img src="{u("assets/img/" + img)}" alt="" style="width: 100%; height: 100%; object-fit: cover">'
+                 + (f'<div style="position: absolute; inset: auto 18px 18px auto; width: min(320px, 80%); transform: scale(.88); transform-origin: bottom right">{v()}</div>' if v else "") + '</div>')
+        text = (f'<div class="rv d1" style="flex: 1 1 0; min-width: 0; padding: 8px 0"><p style="margin: 0 0 10px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: {MUTED}">Step {i} · {when}</p>'
+                + H("h3", 34, t) + f'<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.65; max-width: 460px">{d}</p></div>')
+        rows += (f'<li class="tl-row" style="position: relative; padding-left: 64px; margin-bottom: 72px"><span class="tl-dot" aria-hidden="true" style="position: absolute; left: 7px; top: 6px; width: 30px; height: 30px; border-radius: 50%; background: {BG}; border: 2px solid {NAVY}; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">{i}</span>'
+                 f'<div class="zz" style="display: flex; flex-direction: {side}; gap: clamp(28px, 5vw, 64px); align-items: center">{media}{text}</div></li>')
+    css = f'''<style>.tl{{position:relative}}.tl:before{{content:'';position:absolute;left:21px;top:10px;bottom:80px;width:2px;background:{TAUPE}}}
+.tl-fill{{position:absolute;left:21px;top:10px;width:2px;height:0;background:{NAVY};transition:height .15s linear}}
+.tl-row.on .tl-dot{{background:{NAVY}!important;color:#fff}}</style>'''
+    js = '''<script>(function(){var tl=document.querySelector('.tl'),f=document.querySelector('.tl-fill'),rows=[].slice.call(document.querySelectorAll('.tl-row'));
+function up(){var r=tl.getBoundingClientRect(),mid=innerHeight*.6,h=Math.max(0,Math.min(r.height-80,mid-r.top));f.style.height=h+'px';
+rows.forEach(function(x){x.classList.toggle('on',x.getBoundingClientRect().top+20<mid)})}addEventListener('scroll',up,{passive:true});up()})();</script>'''
+    body = (css
+      + f'<section style="background: {NAVY}; color: {BG}; padding: clamp(72px, 9vw, 120px) 0 clamp(56px, 7vw, 88px)"><div style="{WRAP}">'
+      + f'<p class="rv" style="{EYEBROW}; color: #ADB7BD">How it works</p>'
+      + H("h1", 72, "From cart to care,<br>in six simple steps.", f"color: {BG}; line-height: 1.05; max-width: 900px", ).replace("<h1", '<h1 class="rv d1"')
+      + f'<p class="rv d2" style="margin: 28px 0 40px; font-size: 18px; line-height: 1.65; max-width: 620px; color: #DDE2E4">Choose your treatments, check out once, and a licensed provider takes it from there. If it’s prescribed, it’s at your door in two days.</p>'
+      + f'<div class="rv d3">{consult(kind="light")}</div><div style="margin-top: clamp(56px, 7vw, 88px); padding-top: 40px; border-top: 1px solid rgba(242,240,234,.15)">{hw_stats()}</div></div></section>'
+      + f'<section style="padding: clamp(72px, 9vw, 112px) 0 24px"><div style="{WRAP}"><ol class="tl" style="list-style: none; margin: 0; padding: 0"><span class="tl-fill" aria-hidden="true"></span>{rows}</ol></div></section>'
+      + f'<section style="padding: 0 0 clamp(72px, 9vw, 112px)"><div style="{WRAP}">{hw_need()}</div></section>'
+      + hw_closing())
     return document("How it works", "Choose up to three treatments, check out once, complete a 10-minute intake and a licensed provider takes it from there, with two-day delivery.", body, "How it works", f'<script src="{u("assets/motion.js")}"></script>' + js)
 
 SURECARE_FACTS = [("2013", "Serving patients since"), ("5", "Licensed pharmacists"),
