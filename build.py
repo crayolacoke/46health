@@ -640,12 +640,75 @@ def home():
     return document("46 Health", "Physician-guided telehealth for men and women: weight care, peptides, hormones, sexual wellness and skin from licensed providers, prepared by SureCare Specialty Pharmacy.", body,
                     scripts=f'\n<script src="{u("assets/home.js") + "?v=" + ASSET_V}"></script><script src="{u("assets/motion.js") + "?v=" + ASSET_V}"></script>')
 
+TR_GOALS = [  # key, label, blurb, [(page, group ids or None=all)], image
+ ("weight", "Lose weight", "GLP-1 programs and supporting peptides, with provider check-ins.", [("weight-management.html", None)], "hero_weight.jpg"),
+ ("recover", "Recover &amp; repair", "Peptides studied for tissue, joint and gut repair.", [("peptides.html", ["recovery"])], "cat5.jpg"),
+ ("energy", "Energy &amp; longevity", "Cellular health, performance and healthy aging.", [("peptides.html", ["longevity", "performance"]), ("mens-health.html", ["energy"])], "hero_peptides.jpg"),
+ ("hormones", "Balance hormones", "Testosterone, progesterone, estrogen and DHEA, dosed for you.", [("mens-health.html", ["testosterone"]), ("womens-health.html", ["progesterone", "estrogen"])], "hero_mens.jpg"),
+ ("intimacy", "Sexual wellness", "Prescription options for desire, arousal and performance.", [("mens-health.html", ["oral", "injections", "urethral", "peyronies"]), ("womens-health.html", ["libido", "dryness"]), ("peptides.html", ["sexual"])], "hero_womens.jpg"),
+ ("skin", "Skin &amp; hair", "Pharmacy-made skin care, skin peptides and hair growth.", [("skin-aesthetics.html", None), ("mens-health.html", ["hair"])], "hero_skin.jpg"),
+]
+
+def tr_goal_products(g):
+    seen, out = set(), []
+    for f, gids in g[3]:
+        for gid, _, prods, _ in PAGES[f][2]:
+            if gids is None or gid in gids:
+                for p in prods:
+                    if p["id"] not in seen: seen.add(p["id"]); out.append(p)
+    return out
+
+def tr_prod_goals(p):
+    return [g[0] for g in TR_GOALS if p in tr_goal_products(g)]
+
+TR_MEN_IDS = {p["id"] for p in page_products("mens-health.html")}
+TR_WOMEN_IDS = {p["id"] for p in page_products("womens-health.html")}
+TR_NEUTRAL_IDS = {p["id"] for f in ("peptides.html", "weight-management.html", "skin-aesthetics.html") for p in page_products(f)}
+def tr_sex_tag(p):
+    if p["id"] in TR_NEUTRAL_IDS: return "all"
+    m, w = p["id"] in TR_MEN_IDS, p["id"] in TR_WOMEN_IDS
+    return "men" if m and not w else "women" if w and not m else "all"
+
+def tr_lo_price(prods):
+    nums = [n for n in (price_num(p) for p in prods) if n]
+    return f"${min(nums)}" if nums else ""
+
+TR_CSS = f'''<style>
+.gchip{{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid {TAUPE};background:{WHITE};color:{INK};font:inherit;font-size:15px;cursor:pointer;transition:all .2s}}
+.gchip:hover{{border-color:{NAVY}}}
+.sxg{{display:inline-flex;padding:4px;border-radius:999px;background:#E6E1DA}}.sx{{min-height:40px;padding:0 22px;border:0;border-radius:999px;background:transparent;color:{INK};font:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:all .2s}}.sx.on{{background:{WHITE};box-shadow:0 2px 6px rgba(20,29,33,.12)}}.gchip.on{{background:{NAVY};color:#fff;border-color:{NAVY}}}.gchip small{{font-size:12px;opacity:.6}}
+.prail{{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,280px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}}.prail>*{{scroll-snap-align:start}}
+@media(max-width:760px){{.gchips{{flex-wrap:nowrap!important;overflow-x:auto;justify-content:flex-start!important;padding-bottom:6px}}.gchip{{flex:none}}}}
+</style>'''
+
+def tr_not_sure(dark=False):
+    return (f'<section style="padding: clamp(64px, 8vw, 96px) 0"><div style="{WRAP}"><div class="rv" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px; background: {NAVY}; color: {BG}; border-radius: 16px; padding: clamp(32px, 5vw, 56px)">'
+            f'<div style="max-width: 620px">' + H("h2", 40, "Not sure where to start?", f"color: {BG}") + f'<p style="margin: 14px 0 0; font-size: 17px; line-height: 1.6; color: #ADB7BD">Pick what you’re curious about. Your provider will recommend what makes sense, and tell you when something doesn’t.</p></div>{consult(kind="light")}</div></div></section>')
+
+TR_FINE = f'<p style="margin: 28px 0 0; font-size: 13px; line-height: 1.6; color: {MUTED}; max-width: 820px">Every treatment requires a consultation with a licensed provider. Prepared by SureCare Specialty Pharmacy. Compounded medications are not FDA-approved.</p>'
+
+# ---- A · Shop by goal (filterable catalog) ---------------------------------
 def treatments():
-    body = (hero("h_treat.jpg", "#D9D3D0", "Therapies built around your goals.",
-        "Every 46 Health treatment is prescribed by a licensed provider after a review of your health, and prepared by SureCare Specialty Pharmacy, a licensed compounding pharmacy in El Paso, Texas. Compounded medications are not FDA-approved; your provider will explain what that means for you.")
-      + f'<section style="background: {TAUPE}; padding: 72px 0"><div style="{WRAP}">{H("h2", 44, "Treatments", "margin-bottom: 40px")}{cat_grid("View Products")}</div></section>'
-      + f'<section style="padding: 72px 0"><div style="{WRAP}; display: flex; justify-content: space-between; align-items: center; gap: 40px; flex-wrap: wrap"><div style="max-width: 620px">{H("h2", 44, "Not sure where to start?")}<p style="margin: 18px 0 0; font-size: 17px; line-height: 1.6">Tell us your goals in the intake. Your provider will recommend what makes sense — and tell you when something doesn’t.</p></div>{consult()}</div></section>')
-    return document("Treatments", "Weight management, peptides, men’s and women’s health, and skin care — prescribed by licensed providers.", body, "Treatments")
+    chips = f'<button type="button" class="gchip on" data-g="all">All treatments <small>{len(PRODUCTS)}</small></button>' + "".join(f'<button type="button" class="gchip" data-g="{k}">{l} <small>{len(tr_goal_products(g))}</small></button>' for g in TR_GOALS for k, l in [(g[0], g[1])])
+    cards = "".join(product_card(p).replace('<article class="hover-card"', f'<article class="hover-card pc" data-goals="{" ".join(tr_prod_goals(p))}" data-sex="{tr_sex_tag(p)}" data-name="{E(p["title"].lower())}"', 1) for p in PRODUCTS)
+    sexbtn = "".join(f'<button type="button" class="sx{" on" if k == "all" else ""}" data-x="{k}">{l}</button>' for k, l in [("all", "Everyone"), ("men", "Men"), ("women", "Women")])
+    js = '''<script>(function(){var cs=document.querySelectorAll('.gchip'),xs=document.querySelectorAll('.sx'),ps=document.querySelectorAll('.pc'),s=document.getElementById('ts'),cnt=document.getElementById('tcount'),g='all',x='all';
+function fits(p,gg){return (gg=='all'||(' '+p.dataset.goals+' ').indexOf(' '+gg+' ')>-1)&&(x=='all'||p.dataset.sex=='all'||p.dataset.sex==x)}
+function run(){var v=(s.value||'').trim().toLowerCase(),n=0;ps.forEach(function(p){var ok=fits(p,g)&&(!v||p.dataset.name.indexOf(v)>-1);p.style.display=ok?'':'none';if(ok)n++});
+cnt.textContent=n+' treatment'+(n==1?'':'s')+(x=='all'?'':' for '+x);
+cs.forEach(function(c){var k=0;ps.forEach(function(p){if(fits(p,c.dataset.g))k++});c.querySelector('small').textContent=k})}
+cs.forEach(function(c){c.onclick=function(){cs.forEach(function(y){y.classList.remove('on')});c.classList.add('on');g=c.dataset.g;run()}});
+xs.forEach(function(b){b.onclick=function(){xs.forEach(function(y){y.classList.remove('on')});b.classList.add('on');x=b.dataset.x;run()}});s.addEventListener('input',run);run()})();</script>'''
+    body = (TR_CSS
+      + f'<section style="background: {NAVY}; color: {BG}; padding: clamp(64px, 8vw, 104px) 0 clamp(48px, 6vw, 72px)"><div style="{WRAP}; text-align: center">'
+      + f'<p class="rv" style="{EYEBROW}; color: #ADB7BD">Treatments</p>' + H("h1", 68, "What do you want<br>to work on?", f"color: {BG}; line-height: 1.05").replace("<h1", '<h1 class="rv d1"')
+      + f'<p class="rv d2" style="margin: 20px auto 32px; font-size: 18px; line-height: 1.6; color: #DDE2E4; max-width: 600px">{len(PRODUCTS)} treatments, each prescribed by a licensed provider and prepared to order. Start with a goal.</p>'
+      + f'<label class="rv d3" style="position: relative; display: block; max-width: 520px; margin: 0 auto"><span class="sr-only">Search treatments</span><span style="position: absolute; left: 22px; top: 50%; transform: translateY(-50%); display: flex">{fq_svg("search", 20, BG)}</span>'
+      + f'<input id="ts" type="search" placeholder="Search by name: semaglutide, BPC-157…" autocomplete="off" style="width: 100%; box-sizing: border-box; height: 58px; border-radius: 999px; border: 1px solid rgba(242,240,234,.25); background: rgba(242,240,234,.08); color: {BG}; padding: 0 22px 0 56px; font: inherit; font-size: 16px; outline: none"></label></div></section>'
+      + f'<section style="position: sticky; top: 0; z-index: 5; background: {BG}; border-bottom: 1px solid #E6E1DA; padding: 16px 0"><div style="{WRAP}"><div style="display: flex; justify-content: center; margin-bottom: 14px"><div role="group" aria-label="Show treatments for" class="sxg">{sexbtn}</div></div><div class="gchips" style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center">{chips}</div></div></section>'
+      + f'<section style="padding: 40px 0 0"><div style="{WRAP}"><p id="tcount" style="margin: 0 0 20px; font-size: 14px; color: {MUTED}"></p><div style="{grid_fill(240)}; gap: 20px">{cards}</div>{TR_FINE}</div></section>'
+      + tr_not_sure())
+    return document("Treatments", "Weight management, peptides, men’s and women’s health, and skin care — prescribed by licensed providers.", body, "Treatments", f'<script src="{u("assets/motion.js")}"></script>' + js)
 
 HW_NEED = ["A government-issued ID", "Your current medications and supplements",
         f"Recent lab results, if you have them <span style='color:{MUTED}'>(not required)</span>",
