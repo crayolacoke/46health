@@ -849,15 +849,82 @@ FAQ = [
    ("Is my information private?", "Your health information is protected under HIPAA and shared only with your care team and pharmacy as needed for your treatment. See our <a href=\"privacy.html\">Privacy Policy</a> and <a href=\"notice-of-privacy-practices.html\">Notice of Privacy Practices</a>.")]),
 ]
 
+FQ_SLUG = lambda t: re.sub(r"[^a-z]+", "-", t.lower()).strip("-")
+FQ_TOP = ["What if I’m not approved?", "How long does the consultation take?", "How much does it cost?", "How is my medication shipped?"]
+FQ_ALLQ = {q: a for _, qs in FAQ for q, a in qs}
+FQ_META = {"Getting started": ("dial", "cat1.jpg"), "About the medications": ("flask", "sema.jpg"),
+            "Orders and shipping": ("rx", "tirz.jpg"), "Costs": ("chat", "h_about.jpg"), "Privacy": ("shield", "cat4.jpg")}
+
+def fq_svg(kind, size=22, col=INK):
+    p = re.search(r'<svg[^>]*>(.*)</svg>', icon(kind), re.S).group(1)
+    return f'<svg width="{size}" height="{size}" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="{col}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">{p}</svg>'
+
+FQ_PLUS = '<span class="fx" aria-hidden="true"></span>'
+FQ_CSS = f'''<style>
+.fq summary{{list-style:none;cursor:pointer}}.fq summary::-webkit-details-marker{{display:none}}
+.fx{{flex:none;position:relative;width:28px;height:28px;border-radius:50%;border:1px solid {TAUPE};transition:background .3s,border-color .3s}}
+.fx:before,.fx:after{{content:'';position:absolute;left:50%;top:50%;width:10px;height:1.5px;background:{INK};transform:translate(-50%,-50%);transition:transform .3s,background .3s}}
+.fx:after{{transform:translate(-50%,-50%) rotate(90deg)}}
+.fq[open] .fx{{background:{NAVY};border-color:{NAVY}}}.fq[open] .fx:before,.fq[open] .fx:after{{background:#fff}}.fq[open] .fx:after{{transform:translate(-50%,-50%) rotate(0)}}
+.fq .ans{{animation:fqin .35s ease}}@keyframes fqin{{from{{opacity:0;transform:translateY(-6px)}}to{{opacity:1;transform:none}}}}
+.fq .ans a{{color:{INK};text-decoration:underline}}
+mark{{background:#E8DCC9;color:inherit;border-radius:3px;padding:0 2px}}
+</style>'''
+
+FQ_JS = '''<script>(function(){var s=document.getElementById('fs');if(!s)return;var items=[].slice.call(document.querySelectorAll('.fq')),secs=[].slice.call(document.querySelectorAll('[data-sec]')),none=document.getElementById('fnone');
+items.forEach(function(d){d._q=d.querySelector('.qt').innerHTML;d._a=d.querySelector('.ans').innerHTML});
+function esc(x){return x.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&')}
+s.addEventListener('input',function(){var v=s.value.trim().toLowerCase(),n=0;
+items.forEach(function(d){var t=(d.textContent||'').toLowerCase(),hit=!v||t.indexOf(v)>-1;d.style.display=hit?'':'none';
+d.querySelector('.qt').innerHTML=d._q;d.querySelector('.ans').innerHTML=d._a;
+if(hit&&v){n++;var re=new RegExp('('+esc(v)+')','ig');d.querySelector('.qt').innerHTML=d._q.replace(re,'<mark>$1</mark>');d.open=true}else if(!v){d.open=false}});
+secs.forEach(function(x){x.style.display=[].some.call(x.querySelectorAll('.fq'),function(d){return d.style.display!='none'})?'':'none'});
+if(none)none.style.display=v&&!n?'block':'none'})})();</script>'''
+
+def fq_qa(q, a, style="card"):
+    if style == "card":
+        box = f"background: {WHITE}; border-radius: 12px; box-shadow: 0 1px 2px rgba(20,29,33,.06)"
+        pad = "padding: 0 clamp(18px, 3vw, 28px)"
+    else:
+        box = f"border-top: 1px solid rgba(20,29,33,.14)"
+        pad = "padding: 0"
+    return (f'<details class="fq" style="{box}"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 68px; {pad}">'
+            f'<span class="qt" style="font-size: 17px; font-weight: 600; line-height: 1.4">{q}</span>{FQ_PLUS}</summary>'
+            f'<div class="ans" style="{pad}; padding-bottom: 24px; max-width: 680px; font-size: 16px; line-height: 1.65; color: {MUTED}">{a}</div></details>')
+
+def fq_search(dark=False):
+    bg, fg, bd = (("rgba(242,240,234,.08)", BG, "rgba(242,240,234,.25)") if dark else (WHITE, INK, TAUPE))
+    return (f'<label style="position: relative; display: block; max-width: 640px; margin: 0 auto"><span class="sr-only">Search questions</span>'
+            f'<span style="position: absolute; left: 22px; top: 50%; transform: translateY(-50%); display: flex">{fq_svg("search", 22, fg)}</span>'
+            f'<input id="fs" type="search" placeholder="Search: shipping, labs, refunds, semaglutide…" autocomplete="off" style="width: 100%; box-sizing: border-box; height: 64px; border-radius: 999px; border: 1px solid {bd}; background: {bg}; color: {fg}; padding: 0 24px 0 60px; font: inherit; font-size: 16px; outline: none; box-shadow: 0 10px 30px -18px rgba(20,29,33,.4)"></label>')
+
+def fq_contact(dark=True):
+    return (f'<div class="rv" style="background: {NAVY}; color: {BG}; border-radius: 16px; padding: clamp(32px, 5vw, 56px); display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between">'
+            f'<div style="max-width: 520px">' + H("h2", 36, "Still have a question?", f"color: {BG}") + f'<p style="margin: 14px 0 0; color: #ADB7BD; font-size: 16px; line-height: 1.6">Email our team and a real person will get back to you. Medical questions go to your provider once you’ve started.</p></div>'
+            f'<div style="display: flex; gap: 14px; flex-wrap: wrap">{btn("info@fortysixhealth.com", "mailto:info@fortysixhealth.com", "light")}</div></div>')
+
+FQ_NONE = f'<p id="fnone" style="display: none; text-align: center; margin: 48px 0; color: {MUTED}">No matches. Try another word, or <a href="mailto:info@fortysixhealth.com" style="color: {INK}">email us</a>.</p>'
+
+# ---- A · Search + sidebar --------------------------------------------------
 def faq():
-    jump = "".join(f'<a href="#faq-{i}" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid #D3CCC4; background: {WHITE}; font-size: 14px; color: {INK}; text-decoration: none">{t}</a>' for i, (t, _) in enumerate(FAQ))
+    top = "".join(f'<a href="#q-{FQ_SLUG(q)}" class="rv d{i} tile" style="display: block; background: {WHITE}; border-radius: 14px; padding: 22px; text-decoration: none; color: {INK}"><div style="font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: {MUTED}">Most asked</div><div style="margin-top: 10px; font-family: {SERIF}; font-size: 20px; line-height: 1.3">{q}</div></a>' for i, q in enumerate(FQ_TOP))
+    side = "".join(f'<a href="#faq-{FQ_SLUG(t)}" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; color: {INK}; text-decoration: none; font-size: 15px">{fq_svg(FQ_META[t][0], 20)}<span style="flex: 1">{t}</span><span style="font-size: 12px; color: {MUTED}">{len(qs)}</span></a>' for t, qs in FAQ)
     secs = ""
-    for i, (t, qs) in enumerate(FAQ):
-        items = "".join(f'<details style="background: {WHITE}; border-radius: 8px; box-shadow: 0 1px 2px rgba(20,29,33,0.06)"{" open" if i == 0 and j == 0 else ""}><summary style="list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 64px; padding: 0 clamp(18px, 3vw, 30px); font-size: 16px; font-weight: 600">{q}{CHEV}</summary><p style="margin: 0; padding: 0 clamp(18px, 3vw, 30px) 26px; font-size: 15px; line-height: 1.6">{a}</p></details>' for j, (q, a) in enumerate(qs))
-        secs += f'<section id="faq-{i}" style="margin-top: 64px; scroll-margin-top: 24px"><h2 style="margin: 0 0 20px; font-size: 22px; letter-spacing: 0.08em; font-weight: 500; text-transform: uppercase">{t}</h2><div style="display: flex; flex-direction: column; gap: 14px">{items}</div></section>'
-    body = f'''<section style="padding: 72px 0 88px"><div style="{NARROW}">{H("h1", 64, "FAQ", "text-align: center")}<nav aria-label="FAQ sections" style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 36px">{jump}</nav>{secs}
-<div style="text-align: center; margin-top: 72px"><p style="margin: 0; font-size: 16px">Still have a question?</p><div style="margin-top: 20px">{btn("Contact Us", u("contact.html"))}</div></div></div></section>'''
-    return document("FAQ", "Answers about consultations, compounded medications, shipping, costs and privacy at 46 Health.", body, "FAQ")
+    for t, qs in FAQ:
+        items = "".join(fq_qa(q, a).replace('<details class="fq"', f'<details id="q-{FQ_SLUG(q)}" class="fq"', 1) for q, a in qs)
+        secs += (f'<section data-sec id="faq-{FQ_SLUG(t)}" style="scroll-margin-top: 24px; margin-bottom: 56px"><div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px">'
+                 f'<span style="width: 44px; height: 44px; border-radius: 50%; background: {TAUPE}; display: flex; align-items: center; justify-content: center">{fq_svg(FQ_META[t][0], 22)}</span>'
+                 f'<h2 style="margin: 0; font-family: {SERIF}; font-weight: 400; font-size: 30px">{t}</h2></div><div style="display: flex; flex-direction: column; gap: 12px">{items}</div></section>')
+    js = '''<script>document.querySelectorAll('a[href^="#q-"]').forEach(function(a){a.addEventListener('click',function(){var d=document.querySelector(a.getAttribute('href'));if(d)d.open=true})});</script>'''
+    body = (FQ_CSS + f'<style>.fside a:hover{{background:{WHITE}}}@media(max-width:820px){{.fside{{display:none!important}}}}</style>'
+      + f'<section style="background: {TAUPE}; padding: clamp(64px, 8vw, 104px) 0 clamp(48px, 6vw, 72px); text-align: center"><div style="{WRAP}">'
+      + f'<p class="rv" style="{EYEBROW}">Help center</p>' + H("h1", 64, "How can we help?").replace("<h1", '<h1 class="rv d1"')
+      + f'<p class="rv d2" style="margin: 18px auto 36px; font-size: 17px; max-width: 520px">Answers about consultations, medications, shipping, costs and privacy.</p><div class="rv d3">{fq_search()}</div>'
+      + f'<div style="{grid(230)}; gap: 16px; margin-top: 48px; text-align: left">{top}</div></div></section>'
+      + f'<section style="padding: clamp(56px, 7vw, 88px) 0"><div style="{WRAP}"><div style="display: flex; gap: clamp(32px, 5vw, 72px); align-items: flex-start">'
+      + f'<nav class="fside" aria-label="FAQ sections" style="flex: 0 0 260px; position: sticky; top: 24px; display: flex; flex-direction: column; gap: 4px"><p style="margin: 0 0 10px 14px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: {MUTED}">Topics</p>{side}</nav>'
+      + f'<div style="flex: 1 1 0; min-width: 0">{secs}{FQ_NONE}</div></div><div style="margin-top: 32px">{fq_contact()}</div></div></section>')
+    return document("FAQ", "Answers about consultations, compounded medications, shipping, costs and privacy at 46 Health.", body, "FAQ", f'<script src="{u("assets/motion.js")}"></script>' + FQ_JS + js)
 
 NEWPILL = ' <span style="font-size:11px;letter-spacing:0.12em;border:1px solid #D3CCC4;border-radius:999px;padding:2px 7px;margin-left:6px">NEW</span>'
 
