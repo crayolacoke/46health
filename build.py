@@ -647,21 +647,88 @@ def treatments():
       + f'<section style="padding: 72px 0"><div style="{WRAP}; display: flex; justify-content: space-between; align-items: center; gap: 40px; flex-wrap: wrap"><div style="max-width: 620px">{H("h2", 44, "Not sure where to start?")}<p style="margin: 18px 0 0; font-size: 17px; line-height: 1.6">Tell us your goals in the intake. Your provider will recommend what makes sense — and tell you when something doesn’t.</p></div>{consult()}</div></section>')
     return document("Treatments", "Weight management, peptides, men’s and women’s health, and skin care — prescribed by licensed providers.", body, "Treatments")
 
+HW_NEED = ["A government-issued ID", "Your current medications and supplements",
+        f"Recent lab results, if you have them <span style='color:{MUTED}'>(not required)</span>",
+        f"A U.S. shipping address <span style='color:{MUTED}'>(all 50 states)</span>"]
+
+# ---- shared pieces ---------------------------------------------------------
+def v_cart():
+    items = [("bpc15.jpg", "BPC-157 15 mg", "$79"), ("nadinj.jpg", "NAD+ Injectable", "$99"), ("tirz.jpg", "Tirzepatide", "$149 / mo")]
+    rows = "".join(f'<div style="display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid #EFEBE4"><img src="{u("assets/img/" + i)}" alt="" style="width: 44px; height: 34px; object-fit: cover; border-radius: 6px"><div style="flex: 1; font-size: 13px; font-weight: 600">{t}</div><div style="font-size: 13px">{p}</div></div>' for i, t, p in items)
+    return vframe(f'<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px"><div style="font-family: {SERIF}; font-size: 19px">Your cart</div>{chip("3 of 3")}</div>{rows}'
+                  f'<div style="margin-top: 10px; font-size: 12px; color: {MUTED}">Up to 3 medications per consultation</div>')
+
+def v_checkout():
+    line = lambda a, b, s="": f'<div style="display: flex; justify-content: space-between; padding: 6px 0; font-size: 13px; {s}"><span>{a}</span><span>{b}</span></div>'
+    return vframe(f'<div style="font-family: {SERIF}; font-size: 19px; margin-bottom: 8px">Checkout</div>'
+                  + line("3 medications", "$327") + line("Provider consultation", "$25") + line("Two-day shipping", "Included")
+                  + f'<div style="border-top: 1px solid #EFEBE4; margin-top: 6px"></div>' + line("Total", "$352", "font-weight: 600")
+                  + f'<div style="margin-top: 10px; padding: 9px 12px; border-radius: 8px; background: {BG}; font-size: 12px; color: {MUTED}">Anything your provider doesn’t prescribe is refunded.</div>')
+
+HW_STEPS = [  # title, short, body, vignette, image, when
+    ("Choose your treatments", "Choose", "Browse by goal and add up to three medications to your cart. Not sure what fits? Pick what you’re curious about and your provider will guide you.", v_cart, "cat1.jpg", "Today"),
+    ("Check out", "Check out", "Pay for your medications and a $25 provider consultation in one step. If your provider doesn’t prescribe something, you’re refunded for it.", v_checkout, "sema.jpg", "Today"),
+    ("Complete a 10-minute intake", "Intake", "Answer questions about your health history, current medications and goals. Only your care team sees it.", v_intake, "h_how.jpg", "Today"),
+    ("Your provider reviews", "Review", "A licensed provider reviews your intake, may ask for labs, and decides with you what’s appropriate. Prescribing is always at their discretion.", v_provider, "h_about.jpg", "Usually within hours"),
+    ("Delivered in two days", "Delivery", "SureCare Specialty Pharmacy prepares your prescription to order and ships it in discreet packaging with two-day delivery.", v_delivery, "tirz.jpg", "2 days"),
+    ("Ongoing care", "Care", "Check-ins, dose adjustments and refills, all through your patient portal, with your provider a message away.", None, "cat4.jpg", "Every month"),
+]
+
+def hw_need(dark=False):
+    bg = NAVY if dark else TAUPE
+    col = f"color: {BG}" if dark else ""
+    return (f'<div style="background: {bg}; {col}; border-radius: 14px; padding: 48px clamp(20px, 4vw, 48px)"><h2 style="margin: 0 0 32px; font-family: {SERIF}; font-weight: 400; font-size: 30px; text-align: center">What you’ll need</h2>'
+            f'<ul style="list-style: none; margin: 0 auto; padding: 0; {grid(280)}; gap: 24px 56px; max-width: 760px">{check_list(HW_NEED)}</ul></div>')
+
+def hw_stats(dark=True):
+    data = [("$", "25", "", "provider consultation"), ("", "10", " min", "online intake"), ("", "3", "", "medications per order, max"), ("", "2", "-day", "delivery, every order")]
+    c, m = (BG, "#ADB7BD") if dark else (INK, MUTED)
+    cells = "".join(f'<div class="rv d{i}" style="text-align: center; padding: 8px"><div style="font-family: {SERIF}; font-size: clamp(44px, 5vw, 64px); line-height: 1; color: {c}">{a}<span data-to="{n}">{n}</span>{b}</div><div style="margin-top: 10px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: {m}">{d}</div></div>' for i, (a, n, b, d) in enumerate(data))
+    return f'<div style="{grid(200)}; gap: 28px">{cells}</div>'
+
+def hw_faq():
+    qs = [("What if my provider doesn’t prescribe something?", "You’re refunded for any medication that isn’t prescribed. The $25 consultation covers your provider’s time and isn’t refundable."),
+          ("How fast will I hear back?", "Most intakes are reviewed within hours. Your provider may message you with questions or ask for labs before deciding."),
+          ("Can I order more than three medications?", "Each consultation covers up to three. Your provider can add more at a follow-up."),
+          ("Do I need labs?", "Not to start. Your provider may request recent results or order new ones for some treatments.")]
+    items = "".join(f'<details style="border-top: 1px solid rgba(20,29,33,.15); padding: 20px 0"><summary style="cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; font-size: 18px; font-family: {SERIF}">{q}{CHEV}</summary><p style="margin: 14px 0 0; {P}">{a}</p></details>' for q, a in qs)
+    return f'<div style="max-width: 820px; margin: 0 auto">{items}<div style="border-top: 1px solid rgba(20,29,33,.15)"></div></div>'
+
+def hw_closing(title="Ready when you are.", sub="Start with a 10-minute intake and a $25 consultation."):
+    return (f'<section style="position: relative; overflow: hidden; color: {BG}; text-align: center"><img class="kb" src="{u("assets/img/cat5.jpg")}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%">'
+            f'<div style="position: absolute; inset: 0; background: rgba(20,29,33,.62)"></div><div class="rv" style="position: relative; {NARROW}; padding-top: clamp(80px, 10vw, 128px); padding-bottom: clamp(80px, 10vw, 128px)">'
+            + H("h2", 56, title, f"color: {BG}") + f'<p style="margin: 20px auto 36px; font-size: 17px; color: #DDE2E4">{sub}</p>{consult(kind="light")}</div></section>')
+
+# ---- B · Live walkthrough (sticky portal) ---------------------------------
 def how():
-    steps = [("Choose your goal", "Browse treatments or start with what you want to improve: weight, recovery, energy, skin or intimacy. Not sure? Your provider can help you decide."),
-             ("Complete your health intake", "Answer questions about your health history, medications and goals. It takes about 10 minutes and is reviewed only by your care team."),
-             ("Consult with a licensed provider", "Your provider reviews your intake, may request recent labs or order new ones, and talks with you about options, risks and expectations. Prescribing is always at your provider’s discretion."),
-             ("Get your personalized prescription", "If treatment is right for you, your provider sends a prescription for your specific dose to SureCare Specialty Pharmacy."),
-             ("Delivered to your door", "Your medication ships in discreet, temperature-appropriate packaging with clear instructions, with two-day delivery."),
-             ("Ongoing care", "Scheduled check-ins let your provider track progress, adjust your plan and handle refills through your patient portal.")]
-    need = check_list(["A government-issued ID", "Your current medications and supplements", f"Recent lab results, if you have them<br><span style='color:{MUTED}'>(not required to start)</span>", f"A U.S. shipping address<br><span style='color:{MUTED}'>(all 50 states)</span>"])
-    body = (hero("h_how.jpg", "#C9CDCD", "How 46 Health works.",
-        "You complete a brief medical intake covering your health history and treatment goals. A licensed 46 Health provider reviews your intake and, if treatment is clinically appropriate, issues your prescription. Your medication is compounded to order by SureCare Specialty Pharmacy, a licensed 503A compounding pharmacy in El Paso, Texas, and shipped directly to you. Ongoing care — follow-up evaluations, dose adjustments and refills — is managed by your 46 Health provider through your patient portal.")
-      + f'''<section style="padding: 80px 0"><div style="{WRAP}">{H("h2", 44, "Here’s exactly what happens", "text-align: center; margin-bottom: 56px")}{bignum_steps(steps)}
-<div style="background: {TAUPE}; border-radius: 8px; padding: 56px clamp(20px, 4vw, 40px); margin-top: 88px"><h2 style="margin: 0 0 40px; {LABEL}; font-size: 18px; text-align: center">What you’ll need</h2><ul style="list-style: none; margin: 0 auto; padding: 0; {grid(280)}; gap: 28px 56px; max-width: 760px">{need}</ul></div>
-<p style="text-align: center; margin: 32px auto 0; max-width: 680px; font-size: 15px; line-height: 1.6">Not everyone is a candidate for every treatment. If your provider decides a therapy isn’t right for you, they’ll explain why and what else to consider.</p>
-<div style="text-align: center; margin-top: 40px">{consult()}</div></div></section>''')
-    return document("How it works", "From a 10-minute online intake to a licensed provider review and pharmacy delivery — here’s exactly what happens.", body, "How it works")
+    panels = "".join(f'<div class="pv" data-i="{i}" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: {1 if i == 0 else 0}; transform: translateY({0 if i == 0 else 16}px); transition: opacity .5s, transform .5s">'
+                     + (v() if v else vframe(f'<div style="font-family: {SERIF}; font-size: 19px; margin-bottom: 10px">Next check-in</div><div style="font-size: 13px; color: {MUTED}">In 4 weeks · Message your provider anytime</div><div style="display: flex; gap: 8px; margin-top: 14px">{chip("Refill ready", True)}{chip("Adjust dose")}</div>')) + '</div>'
+                     for i, (t, s, d, v, img, when) in enumerate(HW_STEPS))
+    steps = "".join(f'''<li class="sb" data-i="{i}" style="min-height: 62vh; display: flex; align-items: center; padding: 24px 0">
+<div><div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px"><span style="font-family: {SERIF}; font-size: 15px; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid {NAVY}; display: inline-flex; align-items: center; justify-content: center">{i+1}</span><span style="font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: {MUTED}">{when}</span></div>
+{H("h2", 44, t)}<p style="margin: 18px 0 0; font-size: 18px; line-height: 1.65; max-width: 460px">{d}</p>
+<div class="only-m" style="margin-top: 28px">{(v() if v else "")}</div></div></li>''' for i, (t, s, d, v, img, when) in enumerate(HW_STEPS))
+    dots = "".join(f'<span class="pd" data-i="{i}" style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: {MUTED}; transition: color .3s"><i style="width: 8px; height: 8px; border-radius: 50%; background: currentColor"></i>{s}</span>' for i, (t, s, d, v, img, when) in enumerate(HW_STEPS))
+    css = f'''<style>.only-m{{display:none}}.pd.on{{color:{INK}!important;font-weight:600}}
+@media (max-width:820px){{.stick{{display:none!important}}.only-m{{display:block}}.sb{{min-height:auto!important;padding:40px 0!important}}}}</style>'''
+    js = '''<script>(function(){var ps=document.querySelectorAll('.pv'),ds=document.querySelectorAll('.pd');
+function show(i){ps.forEach(function(p){var on=p.dataset.i==i;p.style.opacity=on?1:0;p.style.transform=on?'none':'translateY(16px)'});ds.forEach(function(d){d.classList.toggle('on',d.dataset.i==i)})}
+show(0);var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)show(e.target.dataset.i)})},{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('.sb').forEach(function(s){io.observe(s)})})();</script>'''
+    hero = (f'<section style="padding: clamp(64px, 8vw, 104px) 0 clamp(40px, 5vw, 64px)"><div style="{WRAP}"><div class="zz" style="display: flex; gap: 56px; align-items: center">'
+            f'<div style="flex: 1 1 0; min-width: 0"><p class="rv" style="{EYEBROW}">How it works</p>' + H("h1", 64, "See exactly what happens, step by step.", "line-height: 1.06")
+            + f'<p class="rv d1" style="margin: 24px 0 32px; font-size: 18px; line-height: 1.65; max-width: 520px">One checkout. One licensed provider. Two-day delivery. Scroll through what you’ll see at every stage, before you start.</p><div class="rv d2" style="display: flex; gap: 18px; flex-wrap: wrap; align-items: center">{consult()}{link("Browse treatments", u("treatments.html"))}</div></div>'
+            f'<div class="rv d1 hide-m tile" style="flex: 1 1 0; min-width: 0; height: 460px; border-radius: 16px; overflow: hidden"><img class="kb" src="{u("assets/img/h_how.jpg")}" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%"></div></div></div></section>')
+    walk = (f'<section style="background: {CARD}; border-top: 1px solid #EFEBE4; border-bottom: 1px solid #EFEBE4"><div style="{WRAP}"><div style="display: flex; gap: clamp(32px, 6vw, 96px)">'
+            f'<ol style="flex: 1 1 0; min-width: 0; list-style: none; margin: 0; padding: 0">{steps}</ol>'
+            f'<div class="stick" style="flex: 1 1 0; min-width: 0; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center">'
+            f'<div style="position: relative; height: 380px; border-radius: 24px; background: {TAUPE}">{panels}</div>'
+            f'<div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px">{dots}</div></div></div></div></section>')
+    body = (css + hero + walk
+      + f'<section style="background: {NAVY}; padding: clamp(56px, 7vw, 80px) 0"><div style="{WRAP}">{hw_stats()}</div></section>'
+      + f'<section style="padding: clamp(72px, 9vw, 112px) 0"><div style="{WRAP}">' + H("h2", 44, "Questions people ask first", "text-align: center; margin-bottom: 40px") + hw_faq()
+      + f'<div style="margin-top: 72px">{hw_need()}</div></div></section>' + hw_closing())
+    return document("How it works", "Choose up to three treatments, check out once, complete a 10-minute intake and a licensed provider takes it from there, with two-day delivery.", body, "How it works", f'<script src="{u("assets/motion.js")}"></script>' + js)
 
 SURECARE_FACTS = [("2013", "Serving patients since"), ("5", "Licensed pharmacists"),
                   ("Sterile &amp; non-sterile", "Compounding capabilities"), ("Clean room", "For sterile preparations")]
