@@ -571,23 +571,25 @@ def shop_by_goal():
             f'<div style="display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 24px"><div><p style="{EYEBROW}; font-size: 12px; color: #61757D; margin-bottom: 12px">Find your program</p>{H("h2", 46, "Shop by goal")}</div>{link("View all treatments", u("treatments.html"))}</div>'
             f'<div class="goal-tabs" role="tablist" aria-label="Goals">{tabs}</div>{panels}</div></section>')
 
-RAIL_STEPS = [("Your list", "Add anything", "Tap + on any treatment, from any category.", "Stays on your device"),
-              ("10 minutes", "One intake", "Health history, medications and goals, once.", "One form for everything"),
-              ("Within 4 hrs", "One provider", "A licensed provider reviews your whole list with you.", "Typical review time"),
-              ("1 fee", "One shipment", "SureCare prepares everything prescribed.", "Up to 3 medications")]
+RAIL_STEPS = [("Choose", "Add up to three treatments from any category to your consult list."),
+         ("Tell us", "A 10-minute intake covers your health history, medications and goals."),
+         ("Review", "A licensed provider reviews everything with you, typically within 4 hours."),
+         ("Receive", "SureCare Specialty Pharmacy prepares what’s prescribed, with two-day delivery.")]
+RAIL_INTRO = "Everything you want to discuss, reviewed together by one licensed provider."
+RAIL_TAG = "Licensed U.S. providers &nbsp;·&nbsp; SureCare Specialty Pharmacy &nbsp;·&nbsp; Two-day delivery"
+RAIL_EYE = lambda c="#61757D": f'<p class="rv" style="{EYEBROW}; font-size: 12px; color: {c}; margin-bottom: 18px">How it works</p>'
 
 def rail_section():
-    steps = "".join(
-        f'<li class="rail-step{" last" if i == len(RAIL_STEPS) - 1 else ""}"><span class="rail-node" aria-hidden="true"></span>'
-        f'<div class="rail-n">0{i + 1}</div><div class="rail-big">{big}</div>'
-        f'<h3>{t}</h3><p>{d}</p><span class="rail-pill">{CHECK_DOT}{pill}</span></li>'
-        for i, (big, t, d, pill) in enumerate(RAIL_STEPS))
-    return (f'<section class="rail-sec"><div style="{WRAP}">'
-        f'<div class="rail-head"><div><p style="{EYEBROW}; font-size: 12px; color: #61757D; margin-bottom: 14px">How it works</p>'
-        + H("h2", 52, "Bring everything to<br>one consultation.", "line-height: 1.08")
-        + f'<p style="margin: 18px 0 0; font-size: 17px; line-height: 1.6; color: {MUTED}">One list, one intake, one provider and one shipment, whatever you’re treating.</p></div>'
-        f'<div class="rail-cta">{consult()}</div></div>'
-        f'<ol class="rail">{steps}</ol></div></section>')
+    cols = "".join(f'''<li class="rv d{i}" style="border-top: 1px solid {INK}; padding-top: 22px">
+<div style="font-family: {SERIF}; font-size: 15px; color: #8A7663; letter-spacing: .04em">0{i+1}</div>
+<h3 style="margin: 26px 0 12px; font-family: {SERIF}; font-weight: 400; font-size: 30px; line-height: 1.15">{t}</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.7; color: {MUTED}; max-width: 260px">{d}</p></li>''' for i, (t, d) in enumerate(RAIL_STEPS))
+    return (f'<section style="background: {BG}; padding: clamp(80px, 10vw, 136px) 0"><div style="{WRAP}">'
+            f'<div style="max-width: 640px">{RAIL_EYE()}' + H("h2", 46, "Bring everything to<br>one consultation.", "line-height: 1.1")
+            + f'<p class="rv d1" style="margin: 22px 0 0; font-size: 17px; line-height: 1.65; color: {MUTED}">{RAIL_INTRO}</p></div>'
+            f'<ol style="list-style: none; margin: clamp(56px, 7vw, 88px) 0 0; padding: 0; {grid(220)}; gap: 40px clamp(28px, 4vw, 56px)">{cols}</ol>'
+            f'<div style="margin-top: clamp(56px, 7vw, 80px); display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; justify-content: space-between; border-top: 1px solid #E3DED6; padding-top: 32px">'
+            f'<p style="margin: 0; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #8A7663">{RAIL_TAG}</p>{consult()}</div></div></section>')
 
 def home():
     checks = ["Men’s and women’s care", f"{len(PRODUCTS)} pharmacy-made treatments", "One consult for everything", "Up to 3 meds ship for one fee", "Licensed U.S. providers", "No membership required"]
