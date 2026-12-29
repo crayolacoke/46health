@@ -19,6 +19,11 @@ details[open] > summary svg { transform: rotate(180deg); }
 .site-nav a { font-size: 13px; letter-spacing: 0.08em; text-decoration: none; padding: 12px 0; border-bottom: 1.5px solid transparent; text-transform: uppercase; }
 .site-nav a[aria-current="page"] { border-bottom-color: #141D21; }
 .nav-actions { display: flex; gap: 12px; align-items: center; }
+.hdr-phone { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: #141D21; text-decoration: none; white-space: nowrap; margin-right: 6px; }
+.hdr-phone:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.nav-phone-m { display: none !important; }
+@media (max-width: 1180px) { .hdr-phone { display: none; } }
+@media (max-width: 960px) { .site-header.open .nav-phone-m { display: block !important; font-weight: 600; } }
 .menu-btn { display: none; width: 44px; height: 44px; border: 0; background: transparent; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
 @media (max-width: 960px) {
   .site-header .bar { flex-wrap: wrap; }

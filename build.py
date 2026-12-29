@@ -73,6 +73,10 @@ CATEGORY_PAGES = [  # (file, nav title, card title, card blurb, image)
  ("womens-health.html", "Women’s Health & Sexual Wellness", "Women’s Health &amp; Sexual Wellness", "Care for energy, hormones and healthy aging at every stage of life — plus prescription options for desire and intimacy.", "cat4.jpg"),
 ]
 
+PHONE = "(915) 532-2400"
+PHONE_TEL = "tel:+19155322400"
+PHONE_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>'
+
 def logo(size=40):
     return f'''<a href="{u('index.html')}" aria-label="46 Health home" style="display: flex; flex-direction: column; align-items: center; text-decoration: none; color: {INK}; line-height: 1"><span style="font-family: {SERIF}; font-size: {size}px; letter-spacing: -0.04em">46</span><span style="font-size: 8px; letter-spacing: 0.42em; margin-top: 4px; padding-left: 0.42em">HEALTH</span><span style="width: 14px; height: 1px; background: {INK}; margin: 4px 0"></span><span style="font-size: 8px; letter-spacing: 0.3em; padding-left: 0.3em">XX·XY</span></a>'''
 
@@ -83,14 +87,14 @@ def header(active):
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="bar">
 {logo()}
-<nav class="site-nav" aria-label="Main">{links}</nav>
-<div class="nav-actions"><a href="{u('consult-list.html')}" class="list-link" aria-label="My Consult List"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5V2.5h6v1M8.5 9h7M8.5 13h7M8.5 17h4"/></svg><span class="list-count" hidden></span></a>{btn("Log In", u("waitlist.html"), "ghost", "min-height: 44px; padding: 0 22px; font-size: 14px", 'class="login" data-portal')}{consult("Get Started", extra="min-height: 44px; padding: 0 24px; font-size: 14px").replace('class="btn"', 'class="btn cta"', 1)}
+<nav class="site-nav" aria-label="Main">{links}<a class="nav-phone-m" href="{PHONE_TEL}">Call us {PHONE}</a></nav>
+<div class="nav-actions"><a class="hdr-phone" href="{PHONE_TEL}" aria-label="Call us at {PHONE}">{PHONE_SVG}<span>{PHONE}</span></a><a href="{u('consult-list.html')}" class="list-link" aria-label="My Consult List"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5V2.5h6v1M8.5 9h7M8.5 13h7M8.5 17h4"/></svg><span class="list-count" hidden></span></a>{btn("Log In", u("waitlist.html"), "ghost", "min-height: 44px; padding: 0 22px; font-size: 14px", 'class="login" data-portal')}{consult("Get Started", extra="min-height: 44px; padding: 0 24px; font-size: 14px").replace('class="btn"', 'class="btn cta"', 1)}
 <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="{INK}" stroke-width="1.5"><path d="M3 7h16M3 15h16"/></svg></button></div>
 </div></header>'''
 
 def footer():
     def col(t, ls):
-        return f'<div><h2 style="margin: 0 0 10px; font-family: {SERIF}; font-weight: 400; font-size: 19px">{t}</h2><ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px">' + "".join(f'<li><a href="{u(h)}" style="font-size: 12.5px; letter-spacing: 0.04em; color: {INK}; text-decoration: none; min-height: 26px; display: flex; align-items: center; text-transform: uppercase">{l}</a></li>' for l, h in ls) + '</ul></div>'
+        return f'<div><h2 style="margin: 0 0 10px; font-family: {SERIF}; font-weight: 400; font-size: 19px">{t}</h2><ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px">' + "".join(f'<li><a href="{h if h.startswith(('tel:', 'mailto:')) else u(h)}" style="font-size: 12.5px; letter-spacing: 0.04em; color: {INK}; text-decoration: none; min-height: 26px; display: flex; align-items: center; text-transform: uppercase">{l}</a></li>' for l, h in ls) + '</ul></div>'
     treat = [(c[2], c[0]) for c in CATEGORY_PAGES]
     return f'''<section class="nl-band" style="background: {NAVY}; color: #FFFFFF; padding: 56px 0">
 <div style="{WRAP}; display: flex; justify-content: space-between; align-items: center; gap: 40px; flex-wrap: wrap">
@@ -102,7 +106,7 @@ def footer():
 <div class="ft-grid" style="{WRAP}; {grid(260)}; gap: 40px">
 <div class="ft-brand"><div class="ft-logo" style="display: inline-flex; flex-direction: column; align-items: center; line-height: 1"><span style="font-family: {SERIF}; font-size: 64px; letter-spacing: -0.05em">46</span><span style="font-size: 12px; letter-spacing: 0.5em; padding-left: 0.5em; margin-top: 6px">HEALTH</span><span style="width: 22px; height: 1px; background: {INK}; margin: 7px 0"></span><span style="font-size: 11px; letter-spacing: 0.4em; padding-left: 0.4em">XX·XY</span></div>
 <p style="margin: 22px 0 0; font-size: 11.5px; line-height: 1.6; max-width: 360px">46 Health connects patients with independent licensed healthcare providers through telehealth. Prescriptions are issued only at a provider’s discretion after review of each patient’s medical history. Medications are prepared by SureCare Specialty Pharmacy, a licensed 503A compounding pharmacy in El Paso, Texas. Compounded medications are not FDA-approved; FDA does not review them for safety, effectiveness or quality. Information on this site is for educational purposes and is not medical advice. Individual results vary. If you are experiencing a medical emergency, call 911.</p></div>
-<div style="display: flex; flex-direction: column; gap: 28px">{col("Treatments", treat)}{col("Support", [("FAQ", "faq.html"), ("Shipping", "faq.html#faq-2"), ("Refills", "faq.html#faq-2"), ("Contact", "contact.html")])}</div>
+<div style="display: flex; flex-direction: column; gap: 28px">{col("Treatments", treat)}{col("Support", [("FAQ", "faq.html"), ("Shipping", "faq.html#faq-2"), ("Refills", "faq.html#faq-2"), ("Contact", "contact.html"), (PHONE, PHONE_TEL)])}</div>
 <div style="display: flex; flex-direction: column; gap: 28px">{col("Company", [("About", "about.html"), ("How it works", "how-it-works.html"), ("Pricing", "pricing.html"), ("Careers", "careers.html")])}{col("Legal", [("Terms of use", "terms.html"), ("Privacy policy", "privacy.html"), ("Notice of privacy practices", "notice-of-privacy-practices.html"), ("Telehealth consent", "telehealth-consent.html")])}</div>
 </div></footer>
 <div style="background: {TAN}; text-align: center; padding: 12px 16px; font-size: 13px">© 2026 46 Health, LLC. All rights reserved.</div>'''
@@ -924,7 +928,8 @@ def contact():
     left = (f'<div style="flex: 1 1 0; min-width: 0; background: {NAVY}; color: {BG}; padding: clamp(48px, 6vw, 88px) clamp(24px, 5vw, 72px); display: flex; flex-direction: column; gap: 40px">'
             f'<div><p class="rv" style="{EYEBROW}; color: #ADB7BD">Contact</p>' + H("h1", 64, "Let’s talk.", f"color: {BG}; line-height: 1.04") +
             f'<p class="rv d1" style="margin: 20px 0 0; font-size: 18px; line-height: 1.6; color: #DDE2E4; max-width: 440px">A real person on our care team reads every message and replies within one business day.</p></div>'
-            f'<div class="rv d2"><div style="font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #ADB7BD">Email us directly</div><div style="margin-top: 10px; font-family: {SERIF}; font-size: clamp(22px, 2.4vw, 30px)">{CT_MAIL}</div></div>'
+            f'<div class="rv d2"><div style="font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #ADB7BD">Email us directly</div><div style="margin-top: 10px; font-family: {SERIF}; font-size: clamp(22px, 2.4vw, 30px)">{CT_MAIL}</div>'
+            f'<div style="margin-top: 22px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #ADB7BD">Or call</div><div style="margin-top: 10px; font-family: {SERIF}; font-size: clamp(22px, 2.4vw, 30px)"><a href="{PHONE_TEL}" style="color: inherit; text-decoration: underline; text-underline-offset: 4px">{PHONE}</a></div></div>'
             f'<div class="rv d3" style="display: flex; gap: 32px; flex-wrap: wrap"><div><div style="font-family: {SERIF}; font-size: 40px; line-height: 1">&lt;<span data-to="1">1</span></div><div style="margin-top: 6px; font-size: 13px; color: #ADB7BD">business day to reply</div></div>'
             f'<div><div style="font-family: {SERIF}; font-size: 40px; line-height: 1"><span data-to="50">50</span></div><div style="margin-top: 6px; font-size: 13px; color: #ADB7BD">states served</div></div></div>'
             f'<div style="margin-top: auto"><div style="font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #ADB7BD; margin-bottom: 8px">Before you write</div>{ql}</div></div>')
