@@ -1,4 +1,4 @@
-**Last updated: November 22, 2026**
+**Last updated: December 28, 2026**
 
 These Terms of Use (the “Terms”) are an agreement between you and 46 Health, LLC (“46 Health,” “we,” “us” or “our”). They govern your use of fortysixhealth.com, any 46 Health patient portal or app, and every product and service offered through them (together, the “Service”).
 
@@ -53,6 +53,8 @@ We may update these Terms from time to time. We will post the new version on thi
 **How an order works.** You may request up to three (3) medications per order. At checkout you pay for the medications you requested, a $25 consultation fee and shipping. Your consultation begins once your payment is processed. Prices for each medication and dose are shown before you check out.
 
 **When medication isn’t prescribed.** If your Provider does not prescribe a medication you requested, or prescribes a lower-priced dose or option, we will refund or release the difference for that medication to your original payment method. The $25 consultation fee pays for your Provider’s review and is non-refundable, even if no medication is prescribed. Depending on how your order is processed, we may place a temporary authorization hold on your card at checkout and charge only for what is prescribed.
+
+**90-day GLP-1 results guarantee.** If you are prescribed a GLP-1 medication (semaglutide or tirzepatide) through the Service and you do not lose any weight during your first 90 days of treatment, we will refund the amount you paid for your most recent month of GLP-1 medication, as long as, during those 90 days, you: (a) took your medication as prescribed, without missed doses or gaps between refills; (b) completed every Provider check-in scheduled during that period; and (c) reported your weight to your care team at least once a week, through your patient portal or by email. To make a claim, email info@fortysixhealth.com within 14 days after your 90th day of treatment. We may ask for information from your account to confirm eligibility. The guarantee applies once per patient. It does not cover the consultation fee, shipping, or any other medication or treatment, and it does not apply if you stopped treatment early or your Provider paused or stopped your treatment for medical reasons. Approved refunds are made to your original payment method.
 
 **Payment.** You authorize us and our payment processor to charge your payment method for your order, including the consultation, medications, shipping and any taxes. You confirm you are authorized to use that payment method. We accept major credit and debit cards and may accept HSA/FSA cards; whether a purchase qualifies for HSA/FSA reimbursement is between you and your plan administrator. If a charge is declined, we may hold your order until payment is completed.
 

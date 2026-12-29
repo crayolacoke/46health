@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 316" width="73" height="79" role="img" aria-label="Compounded in U.S.A.">
+  <polygon points="146,6 280,82 280,234 146,310 12,234 12,82" fill="#141D21"/>
+  <polygon points="146,22 266,90 266,226 146,294 26,226 26,90" fill="none" stroke="#C0AA96" stroke-width="4"/>
+  <g fill="#C0AA96" transform="translate(0,14)">
+    <polygon points="118,70 122,82 135,82 124,89 128,101 118,94 108,101 112,89 101,82 114,82"/>
+    <polygon points="146,62 150,74 163,74 152,81 156,93 146,86 136,93 140,81 129,74 142,74"/>
+    <polygon points="174,70 178,82 191,82 180,89 184,101 174,94 164,101 168,89 157,82 170,82"/>
+  </g>
+  <text x="146" y="150" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="25" letter-spacing="1.5" fill="#F2F0EA">COMPOUNDED</text>
+  <text x="146" y="192" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="25" letter-spacing="3" fill="#F2F0EA">IN THE</text>
+  <text x="146" y="240" text-anchor="middle" font-family="Georgia, serif" font-size="46" letter-spacing="4" fill="#C0AA96">U.S.A.</text>
+</svg>

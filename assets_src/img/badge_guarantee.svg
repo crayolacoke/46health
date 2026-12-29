@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 316" width="73" height="79" role="img" aria-label="Money-back guarantee">
+  <polygon points="146,6 280,82 280,234 146,310 12,234 12,82" fill="#C0AA96"/>
+  <polygon points="146,22 266,90 266,226 146,294 26,226 26,90" fill="none" stroke="#141D21" stroke-width="4"/>
+  <text x="146" y="96" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="26" letter-spacing="2" fill="#141D21">90-DAY</text>
+  <line x1="126" y1="110" x2="166" y2="110" stroke="#141D21" stroke-width="3"/>
+  <text x="146" y="160" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="27" letter-spacing="1.5" fill="#141D21">MONEY-BACK</text>
+  <text x="146" y="205" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="25" letter-spacing="1.5" fill="#141D21">GUARANTEE</text>
+  <text x="146" y="240" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" letter-spacing="2" fill="#141D21">GLP-1 PLANS</text>
+</svg>
