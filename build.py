@@ -12,6 +12,10 @@ import json, os, re, shutil, html
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
 PRODUCTS = json.load(open(os.path.join(ROOT, "data", "products.json")))
+for _p in PRODUCTS:  # short display names; the full formulation stays on the product page
+    if _p.get("display"):
+        _p["formula"] = _p["title"]
+        _p["title"] = _p["name"] = _p["display"]
 BY_ID = {p["id"]: p for p in PRODUCTS}
 for p in PRODUCTS:
     p.setdefault("groups", [])
@@ -107,7 +111,7 @@ def footer():
 <div class="ft-brand"><div class="ft-logo" style="display: inline-flex; flex-direction: column; align-items: center; line-height: 1"><span style="font-family: {SERIF}; font-size: 64px; letter-spacing: -0.05em">46</span><span style="font-size: 12px; letter-spacing: 0.5em; padding-left: 0.5em; margin-top: 6px">HEALTH</span><span style="width: 22px; height: 1px; background: {INK}; margin: 7px 0"></span><span style="font-size: 11px; letter-spacing: 0.4em; padding-left: 0.4em">XX·XY</span></div>
 <p style="margin: 22px 0 0; font-size: 11.5px; line-height: 1.6; max-width: 360px">46 Health connects patients with independent licensed healthcare providers through telehealth. Prescriptions are issued only at a provider’s discretion after review of each patient’s medical history. Medications are prepared by SureCare Specialty Pharmacy, a licensed 503A compounding pharmacy in El Paso, Texas. Compounded medications are not FDA-approved; FDA does not review them for safety, effectiveness or quality. Information on this site is for educational purposes and is not medical advice. Individual results vary. If you are experiencing a medical emergency, call 911.</p></div>
 <div style="display: flex; flex-direction: column; gap: 28px">{col("Treatments", treat)}{col("Support", [("FAQ", "faq.html"), ("Shipping", "faq.html#faq-2"), ("Refills", "faq.html#faq-2"), ("Contact", "contact.html"), (PHONE, PHONE_TEL)])}</div>
-<div style="display: flex; flex-direction: column; gap: 28px">{col("Company", [("About", "about.html"), ("How it works", "how-it-works.html"), ("Pricing", "pricing.html"), ("Careers", "careers.html")])}{col("Legal", [("Terms of use", "terms.html"), ("Privacy policy", "privacy.html"), ("Notice of privacy practices", "notice-of-privacy-practices.html"), ("Telehealth consent", "telehealth-consent.html")])}</div>
+<div style="display: flex; flex-direction: column; gap: 28px">{col("Company", [("About", "about.html"), ("How it works", "how-it-works.html"), ("Pricing", "pricing.html")])}{col("Legal", [("Terms of use", "terms.html"), ("Privacy policy", "privacy.html")])}</div>
 </div></footer>
 <div style="background: {TAN}; text-align: center; padding: 12px 16px; font-size: 13px">© 2026 46 Health, LLC. All rights reserved.</div>'''
 
@@ -238,13 +242,13 @@ def product_card(p):
     name = E(p["name"])
     if p["photo"]:
         media = f'<div class="zoom" style="overflow: hidden"><img src="{u("assets/img/" + p["image"])}" alt="" loading="lazy" style="display: block; width: 100%; aspect-ratio: 921 / 722; object-fit: cover"></div>'
-        title = f'<h3 style="margin: 0; font-size: 14px; letter-spacing: 0.06em; font-weight: 600; text-transform: uppercase">{name}</h3><div style="font-size: 13px; color: {MUTED}">{E(p["detail"])}</div>'
+        title = f'<h3 style="margin: 0; font-size: 14px; letter-spacing: 0.06em; font-weight: 600; text-transform: uppercase">{name}</h3><div style="font-size: 13px; color: {MUTED}">{E(p.get("tagline") or p["detail"])}</div>'
         u_html = f'<span style="font-size: 13px; color: {MUTED}; font-weight: 400"> / {unit}</span>' if unit else ""
         unit_line = ""
     else:
         blend = "; mix-blend-mode: multiply" if p["image"] == "gel.png" else ""
         media = f'<div class="zoom" style="height: 150px; display: flex; align-items: center; justify-content: center; padding-top: 16px"><img src="{u("assets/img/" + p["image"])}" alt="" loading="lazy" style="max-height: 100px; max-width: 60%; object-fit: contain{blend}"></div>'
-        title = f'<h3 style="margin: 0; font-size: 13.5px; letter-spacing: 0.03em; font-weight: 500; line-height: 1.4; text-transform: uppercase">{name}</h3>'
+        title = f'<h3 style="margin: 0; font-size: 13.5px; letter-spacing: 0.03em; font-weight: 500; line-height: 1.4; text-transform: uppercase">{name}</h3>' + (f'<div style="font-size: 13px; line-height: 1.45; color: {MUTED}">{E(p["tagline"])}</div>' if p.get("tagline") else "")
         u_html = ""
         unit_line = f'<div style="font-size: 12px; color: {MUTED}">{E(unit)}</div>' if unit else ""
     badge = NEW if p["new"] else ""
@@ -272,7 +276,7 @@ def ids(*xs): return [BY_ID[x] for x in xs]
 # Category pages: (file, title html, intro, [(group id, title, products, sub)], extra html after groups)
 PAGES = {
  "peptides.html": ("Small molecules,<br>thoughtful care.", "Peptides are short chains of amino acids that act as signals in the body. Your provider reviews your labs and goals before recommending any protocol, and every vial is prepared by SureCare Specialty Pharmacy.", [
-    ("recovery", "Recovery &amp; Repair", ids("bpc15", "bpc10", "bpctb30", "bpctb10", "bpctbkpv", "glow", "klow"), "Blends built around BPC-157 and TB-500, concentrated into a single 3 mL vial."),
+    ("recovery", "Recovery &amp; Repair", ids("bpc15", "bpc10", "bpctb30", "bpctb10", "bpctbkpv", "glow", "klow"), "Blends built around BPC-157 and TB-500, in a single 5 mL vial."),
     ("performance", "Performance &amp; Vitality", ids("serm", "sermipa", "cjc"), "Growth hormone–releasing peptides, dosed and monitored by your provider."),
     ("longevity", "Cellular Health &amp; Longevity", ids("nadinj", "nadnasal", "mots10", "mots40", "epi", "ghkepi"), "NAD+, mitochondrial and longevity peptides."),
     ("skin", "Skin", ids("ghk"), "Copper peptide for skin. See Skin &amp; Aesthetics for compounded skincare."),
@@ -310,9 +314,9 @@ missing = [p["id"] for p in PRODUCTS if p["id"] not in HOME]
 assert not missing, missing
 
 def peptide_extra():
-    stats = "".join(f'<div style="background: {CARD}; border-radius: 8px; padding: 24px 16px; text-align: center"><div style="font-family: {SERIF}; font-size: 36px">{a}</div><div style="font-size: 12px; letter-spacing: 0.1em; margin-top: 8px; color: {MUTED}">{b}</div></div>' for a, b in [("3 mL", "PEPTIDE VIALS"), ("$69", "STARTING PRICE"), ("5", "MEDS PER SHIPMENT")])
+    stats = "".join(f'<div style="background: {CARD}; border-radius: 8px; padding: 24px 16px; text-align: center"><div style="font-family: {SERIF}; font-size: 36px">{a}</div><div style="font-size: 12px; letter-spacing: 0.1em; margin-top: 8px; color: {MUTED}">{b}</div></div>' for a, b in [("5 mL", "PEPTIDE VIALS"), ("$69", "STARTING PRICE"), ("3", "MEDS PER SHIPMENT")])
     return f'''<section style="background: {TAUPE}; padding: 72px 0"><div style="{WRAP}; display: flex; gap: 64px; flex-wrap: wrap; align-items: center">
-<div style="flex: 1 1 380px">{H("h2", 44, "Same total milligrams.<br>A smaller vial.")}<p style="margin: 18px 0 0; font-size: 17px; line-height: 1.6; max-width: 520px">Our peptides are concentrated into 3 mL vials that hold the same total mg as a standard 5 mL telehealth vial. NAD+ comes in a 10 mL vial. Every vial has one fixed price, and up to three medications ship for a single shipping fee.</p></div>
+<div style="flex: 1 1 380px">{H("h2", 44, "Clear doses.<br>Fixed prices.")}<p style="margin: 18px 0 0; font-size: 17px; line-height: 1.6; max-width: 520px">Our peptides come in 5 mL vials, with the total milligrams on every label. NAD+ comes in a 10 mL vial. Every vial has one fixed price, and up to three medications ship for a single shipping fee.</p></div>
 <div style="flex: 1 1 340px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px">{stats}</div></div></section>
 <section style="padding: 40px 0"><div style="{NARROW}"><p role="note" style="margin: 0; font-size: 14px; line-height: 1.6; color: {MUTED}; text-align: center">Competing in a tested sport? Many peptides, including BPC-157, TB-500 and growth hormone secretagogues, are on the World Anti-Doping Agency prohibited list. Talk with your provider before starting.</p></div></section>'''
 
@@ -372,13 +376,13 @@ def product_page(p):
     if p["kind"] == "peptide":
         monthly = p["size"] == "Monthly"
         spec = [("Dosing" if monthly else "Total per vial", "Weekly, set by your provider" if monthly else p["size"]),
-                ("Contents", p["contents"]), ("Concentration × fill", p["concentration"]), ("Form", p["form"]),
+                ("Contents", p["contents"]), ("Concentration × fill", "" if monthly else p["concentration"]), ("Form", p["form"]),
                 ("Prepared by", "SureCare Specialty Pharmacy, El Paso, TX"), ("Prescription", "Required — online consultation")]
     else:
         spec = [("Form", p["form"]), ("Supply", p["unit"] or "As listed"), ("Prepared by", "SureCare Specialty Pharmacy, El Paso, TX"),
                 ("Prescription", "Required — online consultation")]
     row_style = "display: flex; justify-content: space-between; gap: 20px; padding: 12px 0; font-size: 14px; border-top: 1px solid #ECE8E2"
-    rows = "".join(f'<div style="{row_style}"><dt style="color: {MUTED}">{a}</dt><dd style="margin: 0; text-align: right; font-weight: 500">{E(b)}</dd></div>' for a, b in spec)
+    rows = "".join(f'<div style="{row_style}"><dt style="color: {MUTED}">{a}</dt><dd style="margin: 0; text-align: right; font-weight: 500">{E(b)}</dd></div>' for a, b in spec if b)
     details = f'<div style="background: {WHITE}; border-radius: 16px; padding: 20px 24px 10px; margin-top: 16px"><h2 style="margin: 0 0 8px; font-size: 12px; letter-spacing: 0.2em; font-weight: 600; text-transform: uppercase; color: {MUTED}">Details</h2><dl style="margin: 0">{rows}</dl></div>'
     other = [q for q in PRODUCTS if q["kind"] == "peptide" and q["name"] == p["name"] and q["id"] != p["id"]]
     other_html = ""
@@ -388,7 +392,7 @@ def product_page(p):
     shipping = "Ships discreetly to your door. Up to three medications ship together for one shipping fee."
     know = p.get("know")
     safety = ("What to know", E(know)) if know else ("Important safety information", "[Safety information, side effects and contraindications — supplied by medical team and reviewed by counsel.]")
-    acc = [safety, ("How it’s used", "Your provider sets your dose and schedule and explains how to use it. [Use instructions — supplied by medical team.]"),
+    acc = [safety, ("How it’s used", "Your provider sets your dose and schedule and explains exactly how to use it in your care plan, including how to store it and, for injectables, how to self-inject. Your care team is a message away if you have questions."),
            ("Shipping &amp; refills", shipping + " Every order ships with two-day delivery. Refills are managed through your patient portal.")]
     accs = "".join(f'<details style="border-top: 1px solid #E2DDD6"{" open" if i == 0 else ""}><summary style="list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; min-height: 56px; font-size: 15px; font-weight: 600">{q}{CHEV}</summary><p style="{P}; font-size: 15px; padding-bottom: 18px">{a}</p></details>' for i, (q, a) in enumerate(acc))
     same = [q for q in siblings if q["id"] != p["id"]][:2]
@@ -424,6 +428,7 @@ def product_page(p):
 <div style="max-width: 560px">
 <p style="{EYEBROW}; font-size: 12px; color: {MUTED}; margin-bottom: 12px">{cat}</p>
 {H("h1", 48, title_html)}
+{f'<p style="margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: {MUTED}">{E(p["tagline"])}. <span style="white-space: normal">Formulation: {E(p["formula"])}</span></p>' if p.get("formula") else ""}
 <div style="font-size: 28px; margin-top: 18px; font-variant-numeric: tabular-nums">{'<span style="font-size: 14px; letter-spacing: 0.12em; color: ' + MUTED + '">FROM </span>' if p["id"] in ("sema", "tirz") else ""}{E(price_text(p))}{unit}</div>
 {summary_html}<p style="margin: 18px 0 0; font-size: 17px; line-height: 1.6">{desc}</p>{other_html}
 {quick_facts(p)}
@@ -697,7 +702,7 @@ TR_FINE = f'<p style="margin: 28px 0 0; font-size: 13px; line-height: 1.6; color
 # ---- A · Shop by goal (filterable catalog) ---------------------------------
 def treatments():
     chips = f'<button type="button" class="gchip on" data-g="all">All treatments <small>{len(PRODUCTS)}</small></button>' + "".join(f'<button type="button" class="gchip" data-g="{k}">{l} <small>{len(tr_goal_products(g))}</small></button>' for g in TR_GOALS for k, l in [(g[0], g[1])])
-    cards = "".join(product_card(p).replace('<article class="hover-card"', f'<article class="hover-card pc" data-goals="{" ".join(tr_prod_goals(p))}" data-sex="{tr_sex_tag(p)}" data-name="{E(p["title"].lower())}"', 1) for p in PRODUCTS)
+    cards = "".join(product_card(p).replace('<article class="hover-card"', f'<article class="hover-card pc" data-goals="{" ".join(tr_prod_goals(p))}" data-sex="{tr_sex_tag(p)}" data-name="{E((p["title"] + " " + p.get("formula", "")).lower())}"', 1) for p in PRODUCTS)
     sexbtn = "".join(f'<button type="button" class="sx{" on" if k == "all" else ""}" data-x="{k}">{l}</button>' for k, l in [("all", "Everyone"), ("men", "Men"), ("women", "Women")])
     js = '''<script>(function(){var cs=document.querySelectorAll('.gchip'),xs=document.querySelectorAll('.sx'),ps=document.querySelectorAll('.pc'),s=document.getElementById('ts'),cnt=document.getElementById('tcount'),g='all',x='all';
 function fits(p,gg){return (gg=='all'||(' '+p.dataset.goals+' ').indexOf(' '+gg+' ')>-1)&&(x=='all'||p.dataset.sex=='all'||p.dataset.sex==x)}
@@ -962,9 +967,9 @@ FAQ = [
  ("Costs", [
    ("Is there a money-back guarantee?", "Yes, for GLP-1 weight-management programs. If you take your medication as prescribed, complete your provider check-ins and report your weight weekly for your first 90 days, and you don’t lose weight, we’ll refund your most recent month of GLP-1 medication. Email info@fortysixhealth.com within 14 days after day 90. The $25 consultation fee and shipping aren’t included. Full details are in our <a href=\"terms.html\">Terms of Use</a>."),
    ("How much does it cost?", "Your consultation is $25. Your medication price is shown before you commit. Peptides start at $69 per vial and GLP-1 programs at $139 per month. See every price on our <a href=\"pricing.html\">pricing page</a>."),
-   ("Do you take insurance?", "[Insurance policy — e.g. HSA/FSA eligibility.]")]),
+   ("Do you take insurance?", "No. 46 Health is cash-pay, and we don’t bill Medicare, Medicaid or private insurance. You may be able to pay with an HSA or FSA card; whether a purchase qualifies is between you and your plan administrator.")]),
  ("Privacy", [
-   ("Is my information private?", "Your health information is protected under HIPAA and shared only with your care team and pharmacy as needed for your treatment. See our <a href=\"privacy.html\">Privacy Policy</a> and <a href=\"notice-of-privacy-practices.html\">Notice of Privacy Practices</a>.")]),
+   ("Is my information private?", "Your health information is protected under HIPAA and shared only with your care team and pharmacy as needed for your treatment. See our <a href=\"privacy.html\">Privacy Policy</a>.")]),
 ]
 
 FQ_SLUG = lambda t: re.sub(r"[^a-z]+", "-", t.lower()).strip("-")

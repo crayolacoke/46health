@@ -5,8 +5,8 @@
   "name": "BPC-157",
   "size": "15 mg",
   "title": "BPC-157 15 mg",
-  "detail": "15 mg · 5 mg/mL × 3 mL",
-  "concentration": "5 mg/mL × 3 mL",
+  "detail": "15 mg · 3 mg/mL × 5 mL",
+  "concentration": "3 mg/mL × 5 mL",
   "contents": "15 mg BPC-157",
   "price": "$79",
   "unit": "",
@@ -25,8 +25,8 @@
   "name": "BPC-157",
   "size": "10 mg",
   "title": "BPC-157 10 mg",
-  "detail": "10 mg · 3.33 mg/mL × 3 mL",
-  "concentration": "3.33 mg/mL × 3 mL",
+  "detail": "10 mg · 2 mg/mL × 5 mL",
+  "concentration": "2 mg/mL × 5 mL",
   "contents": "10 mg BPC-157",
   "price": "$79",
   "unit": "",
@@ -45,8 +45,8 @@
   "name": "BPC-157 / TB-500",
   "size": "30 mg",
   "title": "BPC-157 / TB-500 30 mg",
-  "detail": "30 mg · 5 + 5 mg/mL × 3 mL",
-  "concentration": "5 + 5 mg/mL × 3 mL",
+  "detail": "30 mg · 3 + 3 mg/mL × 5 mL",
+  "concentration": "3 + 3 mg/mL × 5 mL",
   "contents": "15 mg BPC-157 + 15 mg TB-500",
   "price": "$139",
   "unit": "",
@@ -65,8 +65,8 @@
   "name": "BPC-157 / TB-500",
   "size": "10 mg",
   "title": "BPC-157 / TB-500 10 mg",
-  "detail": "10 mg · 1.67 + 1.67 mg/mL × 3 mL",
-  "concentration": "1.67 + 1.67 mg/mL × 3 mL",
+  "detail": "10 mg · 1 + 1 mg/mL × 5 mL",
+  "concentration": "1 + 1 mg/mL × 5 mL",
   "contents": "5 mg BPC-157 + 5 mg TB-500",
   "price": "$89",
   "unit": "",
@@ -85,8 +85,8 @@
   "name": "BPC-157 / TB-500 / KPV",
   "size": "45 mg",
   "title": "BPC-157 / TB-500 / KPV 45 mg",
-  "detail": "45 mg · 5 + 5 + 5 mg/mL × 3 mL",
-  "concentration": "5 + 5 + 5 mg/mL × 3 mL",
+  "detail": "45 mg · 3 + 3 + 3 mg/mL × 5 mL",
+  "concentration": "3 + 3 + 3 mg/mL × 5 mL",
   "contents": "15 mg BPC-157 + 15 mg TB-500 + 15 mg KPV",
   "price": "$169",
   "unit": "",
@@ -105,8 +105,8 @@
   "name": "GLOW",
   "size": "80 mg",
   "title": "GLOW 80 mg",
-  "detail": "80 mg · 5 + 5 + 16.67 mg/mL × 3 mL",
-  "concentration": "5 + 5 + 16.67 mg/mL × 3 mL",
+  "detail": "80 mg · 3 + 3 + 10 mg/mL × 5 mL",
+  "concentration": "3 + 3 + 10 mg/mL × 5 mL",
   "contents": "15 mg BPC-157 + 15 mg TB-500 + 50 mg GHK-Cu",
   "price": "$99",
   "unit": "",
@@ -125,8 +125,8 @@
   "name": "KLOW",
   "size": "95 mg",
   "title": "KLOW 95 mg",
-  "detail": "95 mg · 5 + 5 + 5 + 16.67 mg/mL × 3 mL",
-  "concentration": "5 + 5 + 5 + 16.67 mg/mL × 3 mL",
+  "detail": "95 mg · 3 + 3 + 3 + 10 mg/mL × 5 mL",
+  "concentration": "3 + 3 + 3 + 10 mg/mL × 5 mL",
   "contents": "15 mg BPC-157 + 15 mg TB-500 + 15 mg KPV + 50 mg GHK-Cu",
   "price": "$109",
   "unit": "",
@@ -145,8 +145,8 @@
   "name": "CJC-1295 / Ipamorelin",
   "size": "16 mg",
   "title": "CJC-1295 / Ipamorelin 16 mg",
-  "detail": "16 mg · 2 + 3.33 mg/mL × 3 mL",
-  "concentration": "2 + 3.33 mg/mL × 3 mL",
+  "detail": "16 mg · 1.2 + 2 mg/mL × 5 mL",
+  "concentration": "1.2 + 2 mg/mL × 5 mL",
   "contents": "6 mg CJC-1295 + 10 mg ipamorelin",
   "price": "$89",
   "unit": "",
@@ -165,8 +165,8 @@
   "name": "GHK-Cu",
   "size": "50 mg",
   "title": "GHK-Cu 50 mg",
-  "detail": "50 mg · 16.67 mg/mL × 3 mL",
-  "concentration": "16.67 mg/mL × 3 mL",
+  "detail": "50 mg · 10 mg/mL × 5 mL",
+  "concentration": "10 mg/mL × 5 mL",
   "contents": "50 mg GHK-Cu",
   "price": "$109",
   "unit": "",
@@ -185,8 +185,8 @@
   "name": "GHK-Cu / Epithalon",
   "size": "60 mg",
   "title": "GHK-Cu / Epithalon 60 mg",
-  "detail": "60 mg · 16.67 + 3.33 mg/mL × 3 mL",
-  "concentration": "16.67 + 3.33 mg/mL × 3 mL",
+  "detail": "60 mg · 10 + 2 mg/mL × 5 mL",
+  "concentration": "10 + 2 mg/mL × 5 mL",
   "contents": "50 mg GHK-Cu + 10 mg Epithalon",
   "price": "$79",
   "unit": "",
@@ -205,8 +205,8 @@
   "name": "Epithalon",
   "size": "50 mg",
   "title": "Epithalon 50 mg",
-  "detail": "50 mg · 16.67 mg/mL × 3 mL",
-  "concentration": "16.67 mg/mL × 3 mL",
+  "detail": "50 mg · 10 mg/mL × 5 mL",
+  "concentration": "10 mg/mL × 5 mL",
   "contents": "50 mg Epithalon",
   "price": "$99",
   "unit": "",
@@ -225,8 +225,8 @@
   "name": "MOTS-c",
   "size": "10 mg",
   "title": "MOTS-c 10 mg",
-  "detail": "10 mg · 3.33 mg/mL × 3 mL",
-  "concentration": "3.33 mg/mL × 3 mL",
+  "detail": "10 mg · 2 mg/mL × 5 mL",
+  "concentration": "2 mg/mL × 5 mL",
   "contents": "10 mg MOTS-c",
   "price": "$79",
   "unit": "",
@@ -245,8 +245,8 @@
   "name": "MOTS-c",
   "size": "40 mg",
   "title": "MOTS-c 40 mg",
-  "detail": "40 mg · 13.33 mg/mL × 3 mL",
-  "concentration": "13.33 mg/mL × 3 mL",
+  "detail": "40 mg · 8 mg/mL × 5 mL",
+  "concentration": "8 mg/mL × 5 mL",
   "contents": "40 mg MOTS-c",
   "price": "$199",
   "unit": "",
@@ -305,8 +305,8 @@
   "name": "PT-141",
   "size": "10 mg",
   "title": "PT-141 10 mg",
-  "detail": "10 mg · 3.33 mg/mL × 3 mL",
-  "concentration": "3.33 mg/mL × 3 mL",
+  "detail": "10 mg · 2 mg/mL × 5 mL",
+  "concentration": "2 mg/mL × 5 mL",
   "contents": "10 mg PT-141",
   "price": "$79",
   "unit": "",
@@ -325,8 +325,8 @@
   "name": "Sermorelin",
   "size": "15 mg",
   "title": "Sermorelin 15 mg",
-  "detail": "15 mg · 5 mg/mL × 3 mL",
-  "concentration": "5 mg/mL × 3 mL",
+  "detail": "15 mg · 3 mg/mL × 5 mL",
+  "concentration": "3 mg/mL × 5 mL",
   "contents": "15 mg sermorelin",
   "price": "$69",
   "unit": "",
@@ -345,8 +345,8 @@
   "name": "Sermorelin / Ipamorelin",
   "size": "33 mg",
   "title": "Sermorelin / Ipamorelin 33 mg",
-  "detail": "33 mg · 5 + 6 mg/mL × 3 mL",
-  "concentration": "5 + 6 mg/mL × 3 mL",
+  "detail": "33 mg · 3 + 3.6 mg/mL × 5 mL",
+  "concentration": "3 + 3.6 mg/mL × 5 mL",
   "contents": "15 mg sermorelin + 18 mg ipamorelin",
   "price": "$89",
   "unit": "",
@@ -418,7 +418,9 @@
   "kind": "rx",
   "groups": [
    "m_test"
-  ]
+  ],
+  "display": "Testosterone Gel",
+  "tagline": "Daily topical testosterone"
  },
  {
   "id": "testosterone-5pct-20pct-topical-lipoderm",
@@ -439,7 +441,9 @@
   "kind": "rx",
   "groups": [
    "m_test"
-  ]
+  ],
+  "display": "Testosterone Cream, High Strength",
+  "tagline": "Daily topical testosterone, higher strengths"
  },
  {
   "id": "testosterone-100-mg-rapid-dissolve-tablet-rdt-plus",
@@ -460,7 +464,9 @@
   "kind": "rx",
   "groups": [
    "m_test"
-  ]
+  ],
+  "display": "Testosterone Tablet 100 mg",
+  "tagline": "Dissolves under the tongue"
  },
  {
   "id": "testosterone-50-mg-rapid-dissolve-tablet-rdt-plus",
@@ -481,7 +487,9 @@
   "kind": "rx",
   "groups": [
    "m_test"
-  ]
+  ],
+  "display": "Testosterone Tablet 50 mg",
+  "tagline": "Dissolves under the tongue"
  },
  {
   "id": "testosterone-5pct-chrysin-5pct-topical-cream",
@@ -502,7 +510,9 @@
   "kind": "rx",
   "groups": [
    "m_test"
-  ]
+  ],
+  "display": "Testosterone + Chrysin Cream",
+  "tagline": "Topical testosterone with chrysin"
  },
  {
   "id": "pregnenolone-25-mg-slow-release-capsules-loxoral",
@@ -523,7 +533,9 @@
   "kind": "rx",
   "groups": [
    "m_test"
-  ]
+  ],
+  "display": "Pregnenolone Capsules",
+  "tagline": "Slow-release hormone precursor"
  },
  {
   "id": "testosterone-0-1pct-10pct-topical-cream-versabase",
@@ -545,7 +557,9 @@
   "groups": [
    "m_test",
    "w_biest"
-  ]
+  ],
+  "display": "Testosterone Cream, Low Strength",
+  "tagline": "Topical testosterone, lower strengths"
  },
  {
   "id": "testosterone-cypionate-200-mg-ml-injection-10-ml-vial",
@@ -566,7 +580,9 @@
   "kind": "rx",
   "groups": [
    "m_test"
-  ]
+  ],
+  "display": "Testosterone Cypionate Injection",
+  "tagline": "Weekly injectable testosterone"
  },
  {
   "id": "hcg-human-chorionic-gonadotropin-injection-pregnyl",
@@ -587,7 +603,9 @@
   "kind": "rx",
   "groups": [
    "m_test"
-  ]
+  ],
+  "display": "HCG Injection",
+  "tagline": "Supports natural testosterone and fertility"
  },
  {
   "id": "anastrozole-1-mg-tablets-10-count",
@@ -608,7 +626,9 @@
   "kind": "rx",
   "groups": [
    "m_test"
-  ]
+  ],
+  "display": "Anastrozole",
+  "tagline": "Helps manage estrogen on TRT"
  },
  {
   "id": "latanoprost-0-05pct-minoxidil-5pct-finasteride-0-1pct-biotin-0-1pct-melatonin-0-1pct-shampoo-versabase",
@@ -629,7 +649,9 @@
   "kind": "cosmetic",
   "groups": [
    "hair"
-  ]
+  ],
+  "display": "Hair Shampoo (Minoxidil + Finasteride)",
+  "tagline": "Five-ingredient prescription hair shampoo"
  },
  {
   "id": "minoxidil-10pct-finasteride-0-1pct-tretinoin-0-025pct-fluocinolone-0-025pct-topical-solution",
@@ -650,7 +672,9 @@
   "kind": "cosmetic",
   "groups": [
    "hair"
-  ]
+  ],
+  "display": "Minoxidil 10% Hair Solution",
+  "tagline": "Prescription-strength topical for thinning hair"
  },
  {
   "id": "minoxidil-5pct-melatonin-0-1pct-finasteride-0-1pct-tretinoin-0-05pct-scalp-solution",
@@ -671,7 +695,9 @@
   "kind": "cosmetic",
   "groups": [
    "hair"
-  ]
+  ],
+  "display": "Minoxidil 5% Scalp Solution",
+  "tagline": "Gentler daily topical for thinning hair"
  },
  {
   "id": "finasteride-1-mg-tablets-10-count",
@@ -693,7 +719,9 @@
   "groups": [
    "hair",
    "m_test"
-  ]
+  ],
+  "display": "Finasteride Tablets",
+  "tagline": "Daily tablet for hair loss"
  },
  {
   "id": "tadalafil-22-mg-rapid-dissolve-tablet-rdt-plus",
@@ -714,7 +742,9 @@
   "kind": "rx",
   "groups": [
    "m_oral"
-  ]
+  ],
+  "display": "Tadalafil Rapid-Dissolve",
+  "tagline": "Dissolves under the tongue for ED"
  },
  {
   "id": "sildenafil-25-mg-tadalafil-10-mg-troche",
@@ -735,7 +765,9 @@
   "kind": "rx",
   "groups": [
    "m_oral"
-  ]
+  ],
+  "display": "Sildenafil + Tadalafil Troche",
+  "tagline": "Two ED medicines in one dissolving troche"
  },
  {
   "id": "sildenafil-50-mg-apomorphine-2-mg-troche",
@@ -756,7 +788,9 @@
   "kind": "rx",
   "groups": [
    "m_oral"
-  ]
+  ],
+  "display": "Sildenafil + Apomorphine Troche 50 mg",
+  "tagline": "For ED and arousal, higher strength"
  },
  {
   "id": "sildenafil-25-mg-apomorphine-2-mg-troche",
@@ -777,7 +811,9 @@
   "kind": "rx",
   "groups": [
    "m_oral"
-  ]
+  ],
+  "display": "Sildenafil + Apomorphine Troche 25 mg",
+  "tagline": "For ED and arousal, lower strength"
  },
  {
   "id": "tadalafil-20-mg-oxytocin-10-units-sublingual-tablet",
@@ -798,7 +834,9 @@
   "kind": "rx",
   "groups": [
    "m_oral"
-  ]
+  ],
+  "display": "Tadalafil + Oxytocin Tablet",
+  "tagline": "For ED and connection"
  },
  {
   "id": "papaverine-20-mg-ml-sildenafil-5-mg-ml-phentolamine-1-mg-ml-alprostadil-200-mcg-ml-urethral-gel-mucolox",
@@ -819,7 +857,9 @@
   "kind": "rx",
   "groups": [
    "m_ureth"
-  ]
+  ],
+  "display": "Four-Ingredient Urethral Gel",
+  "tagline": "Needle-free option for ED"
  },
  {
   "id": "alprostadil-500-mcg-0-1-ml-dmso-topical-urethral-gel",
@@ -840,7 +880,9 @@
   "kind": "rx",
   "groups": [
    "m_ureth"
-  ]
+  ],
+  "display": "Alprostadil Gel",
+  "tagline": "Needle-free alprostadil for ED"
  },
  {
   "id": "alprostadil-papaverine-phentolamine-injection-bracketed-strengths-trimix",
@@ -861,7 +903,9 @@
   "kind": "rx",
   "groups": [
    "m_inj"
-  ]
+  ],
+  "display": "Trimix Injection",
+  "tagline": "Injectable for ED, provider-set strength"
  },
  {
   "id": "papaverine-30-mg-ml-phentolamine-1-mg-ml-injection-bimix",
@@ -882,7 +926,9 @@
   "kind": "rx",
   "groups": [
    "m_inj"
-  ]
+  ],
+  "display": "Bimix Injection",
+  "tagline": "Two-ingredient injectable for ED"
  },
  {
   "id": "papaverine-16-7-mg-ml-phentolamine-0-56-mg-ml-alprostadil-5-6-mcg-ml-injection-low-dose-trimix",
@@ -903,7 +949,9 @@
   "kind": "rx",
   "groups": [
    "m_inj"
-  ]
+  ],
+  "display": "Trimix Injection (Low Dose)",
+  "tagline": "Lower-strength injectable for ED"
  },
  {
   "id": "papaverine-30-mg-ml-phentolamine-1-mg-ml-alprostadil-10-mcg-ml-injection-standard-trimix",
@@ -924,7 +972,9 @@
   "kind": "rx",
   "groups": [
    "m_inj"
-  ]
+  ],
+  "display": "Trimix Injection (Standard)",
+  "tagline": "Standard-strength injectable for ED"
  },
  {
   "id": "verapamil-15pct-pentoxifylline-2pct-topical-gel-perme8-anhydrous",
@@ -945,7 +995,9 @@
   "kind": "rx",
   "groups": [
    "m_peyr"
-  ]
+  ],
+  "display": "Verapamil + Pentoxifylline Gel",
+  "tagline": "Topical for Peyronie's disease"
  },
  {
   "id": "progesterone-10-100-mg-g-topical-gel-versabase-anhydrous-hrt",
@@ -966,7 +1018,9 @@
   "kind": "rx",
   "groups": [
    "w_prog"
-  ]
+  ],
+  "display": "Progesterone Gel",
+  "tagline": "Topical progesterone"
  },
  {
   "id": "progesterone-100-mg-slow-release-capsules-loxoral",
@@ -987,7 +1041,9 @@
   "kind": "rx",
   "groups": [
    "w_prog"
-  ]
+  ],
+  "display": "Progesterone Capsules 100 mg",
+  "tagline": "Slow-release, taken at night"
  },
  {
   "id": "progesterone-200-mg-slow-release-capsules",
@@ -1008,7 +1064,9 @@
   "kind": "rx",
   "groups": [
    "w_prog"
-  ]
+  ],
+  "display": "Progesterone Capsules 200 mg",
+  "tagline": "Slow-release, higher strength"
  },
  {
   "id": "progesterone-100-mg-rapid-dissolve-tablet-rdt-plus",
@@ -1029,7 +1087,9 @@
   "kind": "rx",
   "groups": [
    "w_prog"
-  ]
+  ],
+  "display": "Progesterone Tablet 100 mg",
+  "tagline": "Dissolves under the tongue"
  },
  {
   "id": "dhea-25-mg-slow-release-capsules-loxoral",
@@ -1050,7 +1110,9 @@
   "kind": "rx",
   "groups": [
    "w_prog"
-  ]
+  ],
+  "display": "DHEA Capsules",
+  "tagline": "Slow-release hormone support"
  },
  {
   "id": "dhea-0-1pct-10pct-topical-cream-versabase",
@@ -1071,7 +1133,9 @@
   "kind": "rx",
   "groups": [
    "w_prog"
-  ]
+  ],
+  "display": "DHEA Cream",
+  "tagline": "Topical hormone support"
  },
  {
   "id": "bi-est-50-50-1-mg-troche-natatroche",
@@ -1092,7 +1156,9 @@
   "kind": "rx",
   "groups": [
    "w_biest"
-  ]
+  ],
+  "display": "Bi-Est Troche",
+  "tagline": "Estrogen that dissolves under the tongue"
  },
  {
   "id": "bi-est-topical-cream-50-50-or-80-20-0-25-2-5-mg-g-versabase",
@@ -1113,7 +1179,9 @@
   "kind": "rx",
   "groups": [
    "w_biest"
-  ]
+  ],
+  "display": "Bi-Est Cream",
+  "tagline": "Topical estrogen"
  },
  {
   "id": "testosterone-1-mg-troche-natatroche",
@@ -1134,7 +1202,9 @@
   "kind": "rx",
   "groups": [
    "w_biest"
-  ]
+  ],
+  "display": "Testosterone Troche for Women",
+  "tagline": "Low-dose testosterone, dissolves under the tongue"
  },
  {
   "id": "testosterone-0-5-mg-rapid-dissolve-tablet-rdt-plus",
@@ -1155,7 +1225,9 @@
   "kind": "rx",
   "groups": [
    "w_biest"
-  ]
+  ],
+  "display": "Testosterone Tablet for Women",
+  "tagline": "Low-dose rapid-dissolve testosterone"
  },
  {
   "id": "testosterone-0-2pct-vaginal-gel-mucolox-versabase",
@@ -1176,7 +1248,9 @@
   "kind": "rx",
   "groups": [
    "w_libido"
-  ]
+  ],
+  "display": "Testosterone Vaginal Gel",
+  "tagline": "Low-dose local testosterone"
  },
  {
   "id": "sildenafil-1pct-testosterone-0-1pct-topical-gel-mucolox",
@@ -1197,7 +1271,9 @@
   "kind": "rx",
   "groups": [
    "w_libido"
-  ]
+  ],
+  "display": "Sildenafil + Testosterone Gel",
+  "tagline": "Topical for arousal"
  },
  {
   "id": "sildenafil-1pct-arginine-11-7pct-naltrexone-0-817pct-topical-cream-versabase",
@@ -1218,7 +1294,9 @@
   "kind": "rx",
   "groups": [
    "w_libido"
-  ]
+  ],
+  "display": "Sildenafil + Arginine Cream",
+  "tagline": "Topical for arousal and sensation"
  },
  {
   "id": "tadalafil-3-mg-g-sildenafil-2-mg-g-vaginal-gel-mucolox-versabase",
@@ -1239,7 +1317,9 @@
   "kind": "rx",
   "groups": [
    "w_libido"
-  ]
+  ],
+  "display": "Tadalafil + Sildenafil Vaginal Gel",
+  "tagline": "Vaginal gel for arousal"
  },
  {
   "id": "dhea-13-mg-g-vaginal-gel-mucolox-versabase",
@@ -1260,7 +1340,9 @@
   "kind": "rx",
   "groups": [
    "w_libido"
-  ]
+  ],
+  "display": "DHEA Vaginal Gel",
+  "tagline": "Local support for vaginal comfort"
  },
  {
   "id": "sildenafil-2pct-nifedipine-0-2pct-arginine-6pct-topical-vaginal-ellage-anhydrous",
@@ -1281,7 +1363,9 @@
   "kind": "rx",
   "groups": [
    "w_libido"
-  ]
+  ],
+  "display": "Sildenafil + Nifedipine Cream",
+  "tagline": "Topical / vaginal cream for arousal"
  },
  {
   "id": "estriol-0-025pct-1pct-vaginal-cream-versabase",
@@ -1302,7 +1386,9 @@
   "kind": "rx",
   "groups": [
    "w_vag"
-  ]
+  ],
+  "display": "Estriol Vaginal Cream",
+  "tagline": "Local estrogen for vaginal dryness"
  },
  {
   "id": "estriol-0-5-mg-vaginal-suppository",
@@ -1323,7 +1409,9 @@
   "kind": "rx",
   "groups": [
    "w_vag"
-  ]
+  ],
+  "display": "Estriol Vaginal Suppository",
+  "tagline": "Local estrogen, no applicator mess"
  },
  {
   "id": "estradiol-10-mcg-vaginal-tablet-suppository",
@@ -1344,7 +1432,9 @@
   "kind": "rx",
   "groups": [
    "w_vag"
-  ]
+  ],
+  "display": "Estradiol Vaginal Tablet",
+  "tagline": "Low-dose local estrogen"
  },
  {
   "id": "estradiol-0-01pct-dhea-0-5pct-testosterone-0-05pct-vaginal-ellage-anhydrous",
@@ -1365,7 +1455,9 @@
   "kind": "rx",
   "groups": [
    "w_vag"
-  ]
+  ],
+  "display": "Estradiol + DHEA + Testosterone Vaginal",
+  "tagline": "Three-hormone local support"
  },
  {
   "id": "amitriptyline-2-5pct-baclofen-2-5pct-gabapentin-2-5pct-vaginal-cream-versabase",
@@ -1386,7 +1478,9 @@
   "kind": "rx",
   "groups": [
    "w_vag"
-  ]
+  ],
+  "display": "Vaginal Comfort Cream (ABG)",
+  "tagline": "Topical for vulvar and vaginal pain"
  },
  {
   "id": "ascorbic-acid-10pct-sodium-hyaluronate-topical-serum",
@@ -1407,7 +1501,9 @@
   "kind": "cosmetic",
   "groups": [
    "cosmetic"
-  ]
+  ],
+  "display": "Vitamin C Serum",
+  "tagline": "Brightening serum with hyaluronic acid"
  },
  {
   "id": "ascorbic-acid-5pct-beta-glucan-hyaluronic-acid-topical-biopeptide-cream",
@@ -1428,7 +1524,9 @@
   "kind": "cosmetic",
   "groups": [
    "cosmetic"
-  ]
+  ],
+  "display": "Vitamin C Biopeptide Cream",
+  "tagline": "Brightening and hydrating cream"
  },
  {
   "id": "urea-15pct-pracasil-plus-topical-gel-spira-wash",
@@ -1449,7 +1547,9 @@
   "kind": "cosmetic",
   "groups": [
    "cosmetic"
-  ]
+  ],
+  "display": "Urea 15% Gel",
+  "tagline": "Softens rough, dry skin"
  },
  {
   "id": "kojic-acid-2pct-niacinamide-4pct-topical-gel-pracasil-plus",
@@ -1470,7 +1570,9 @@
   "kind": "cosmetic",
   "groups": [
    "cosmetic"
-  ]
+  ],
+  "display": "Kojic Acid + Niacinamide Gel",
+  "tagline": "For dark spots and uneven tone"
  },
  {
   "id": "niacinamide-5pct-retinol-molecular-hyaluronic-acid-beta-glucan-topical-biopeptide-cream",
@@ -1491,6 +1593,8 @@
   "kind": "cosmetic",
   "groups": [
    "cosmetic"
-  ]
+  ],
+  "display": "Niacinamide + Retinol Cream",
+  "tagline": "Smoothing and renewing night cream"
  }
 ]
